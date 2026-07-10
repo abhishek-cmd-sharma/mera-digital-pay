@@ -1,15 +1,15 @@
 import { AdvancedTransactionTable, ModernStatusBadge } from "../components/AdvancedTransactionTable";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import {
   LayoutDashboard, Smartphone, Tv, Fingerprint, Receipt, Banknote, Plane,
   Store, Landmark, UserPlus, Wallet, TrendingUp, ChevronLeft,
   ChevronDown, CheckCircle2, Clock, XCircle, RefreshCcw, User, Bell, Search,
-  Calendar, Users, Settings, ArrowRight, Layers, LogOut, Zap, FileText, CreditCard, Send, ShieldCheck, Globe,
+  Calendar, Users, Settings, ArrowRight, Layers, LogOut, Zap, FileText, CreditCard, Send, ShieldCheck, Globe, Lock,
 } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  Legend, PieChart, Pie, Cell,
+  Legend, PieChart, Pie, Cell, LabelList,
 } from "recharts";
 // Icon assets
 import icon_2_wheeler_insurance from "@/assets/icons/2_wheeler_insurance.png";
@@ -71,56 +71,61 @@ export const Route = createFileRoute("/")({
 
 /* ------------------------------ DATA ------------------------------ */
 const sidebarGroups = [
-    {
-      label: "API SYSTEM",
-      icon: Globe,
-      items: ["API Docs"],
-    },
   {
-    label: "Recharge Channel 1",
-    icon: Smartphone,
-    items: ["Mobile Recharge"],
+    label: "API SYSTEM",
+    icon: Globe,
+    items: ["API Docs"],
   },
   {
-    label: "DTH Recharge",
-    icon: Tv,
-    items: ["DTH Recharge"],
+    label: "Partner Section",
+    icon: Users,
+    items: ["All Partner", "API Partner", "B2B Partner", "Reseller Partner", "BL Partner", "Add Partner", "All Adhikari", "Pending AEPS KYC", "Approve AEPS KYC", "Reject AEPS KYC", "AEPS KYC Delete"],
   },
   {
-    label: "AEPS Channel ICICI 1",
-    icon: Fingerprint,
-    items: ["AEPS Withdrawal", "Balance Enquiry", "Mini Statement", "Cash Deposit", "Aadhar Pay", "M ATM"],
+    label: "Service Section",
+    icon: Layers,
+    items: ["All Service", "Add Service", "Package Manage", "All API Detail", "All Partner Detail"],
   },
   {
-    label: "BBPS Channel JIO 2",
-    icon: Receipt,
-    items: ["Electricity", "Prepaid Electricity", "Fastag", "Postpaid", "Broadband", "LPG", "Insurance", "Gas", "Water Bill", "Cable", "EMI Payment 1", "EMI Payment 2", "Municipal Taxes", "LIC Payment", "Credit Card Payment"],
+    label: "Fund Manage Section",
+    icon: Wallet,
+    items: ["Partner Amount Lock", "Partner Amount Release", "Partner Amount Wallet Maintain", "All Partner Wallet Credit", "All Partner Wallet Debit"],
   },
   {
-    label: "Banking Multi Services",
+    label: "Fund Request Manage Section",
     icon: Banknote,
-    items: ["PPI DMT", "Payout NEFT", "Payout IMPS", "CMS Airtel"],
+    items: ["All Partner Fund Request", "API Partner Fund Request", "B2B Partner Fund Request", "Reseller Partner Fund Request", "Approve Fund Request", "Pending Fund Request", "Reject Fund Request"],
   },
   {
-    label: "Travel Service",
-    icon: Plane,
-    items: ["IRCTC Agent", "Bas Booking", "Flight Booking"],
+    label: "Payout Request Section",
+    icon: Send,
+    items: ["Payout Request All", "Payout Request API Partner", "Payout Request B2B Partner"],
   },
   {
-    label: "Seller Registration",
-    icon: Store,
-    items: ["Flipkart Seller", "Amazon Seller", "ONDC Seller", "Kotak BC Apply"],
+    label: "BBPS Request Section",
+    icon: Receipt,
+    items: ["BBPS Request All", "BBPS API Partner Request", "BBPS Reseller Partner Request"],
   },
   {
-    label: "Government Service",
+    label: "Banking Section",
     icon: Landmark,
-    items: ["PAN Card Apply", "ITR Registration", "GST Registration", "Udyam Registration", "ISO Registration"],
+    items: ["Bank Account Opening All", "Credit Card All", "Personal Loan All", "Business Loan All", "Bank BC All", "Seller Registration All", "M ATM Request All", "Banking Link Update"],
   },
   {
-    label: "Account Opening",
-    icon: UserPlus,
-    items: ["NSDL Account Open", "Kotak Account Open", "IDFC Account Open", "Airtel Account Open", "Tide Account Open"],
+    label: "Billing Section",
+    icon: FileText,
+    items: ["Recharge Billing", "TDS Billing", "GST Billing"],
   },
+  {
+    label: "Settings & Reports Section",
+    icon: Settings,
+    items: ["Transaction History", "Commission", "Website Setting", "Complain All", "Commission Set"],
+  },
+  {
+    label: "Manage staff",
+    icon: User,
+    items: ["Manage staff"],
+  }
 ];
 
 const transactionStats = [
@@ -259,44 +264,71 @@ const pieData = [
   { name: "Total Customer", value: 0, color: "#1A237E" },
 ];
 
-const monthlyAmounts = [
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-].map((v, i) => ({ day: i + 1, amount: v }));
+const monthlyLabels = [
+  "AEPS WITHDRAWAL 1", "AEPS WITHDRAWAL 2", "Balance enquiry, 1", "Balance enquiry, 2",
+  "mini statement 1", "mini statement 2", "cash deposit, 1", "cash deposit, 2",
+  "Aadhar pay, 1", "Aadhar pay, 2", "BBPS Channel 1", "BBPS Channel 2",
+  "PPI DMT", "PAYOUT NEFT", "PAYOUT IMPS", "NSDL PAN CARD", "NSDL ACCOUNT OPENING",
+  "M ATM", "IRCTC AGENT BOOKING", "Airtel recharge DTH", "Tata sky recharge dth",
+  "Vodafone recharge DTH", "Sun direct recharge DTH", "Dish TV recharge DTH",
+  "Airtel CMS", "Jio recharge mobile", "Airtel recharge mobile", "Vi recharge mobile",
+  "Bsnl recharge mobile", "Bus BOOKING", "Flight booking"
+];
+const monthlyValues = [
+  47495, 4454, 2249, 700, 568, 317, 207, 178, 87, 85, 81, 79, 77, 75, 71, 65, 61, 58, 55, 53, 49, 44, 40, 38, 36, 32, 31, 28, 22, 18, 16
+];
+const monthlyAmounts = monthlyLabels.map((label, i) => ({ day: i + 1, amount: monthlyValues[i], label }));
 
 /* ----------------------------- COMPONENT ---------------------------- */
 function Dashboard() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!localStorage.getItem("token")) {
+      navigate({ to: "/login" });
+    }
+  }, [navigate]);
+
   const [collapsed, setCollapsed] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>("Recharge Channel 1");
   const [active, setActive] = useState<string>("Dashboard");
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      {/* SIDEBAR */}
-      <aside
-        className={`${collapsed ? "w-16" : "w-72"} sticky top-0 h-screen flex-shrink-0 bg-sidebar text-sidebar-foreground transition-all duration-300 overflow-hidden flex flex-col border-r border-sidebar-border`}
-      >
-        <div className="flex items-center gap-3 px-4 py-5 border-b border-sidebar-border">
-          <img src="/logo.png" alt="Mera Digital" className="w-10 h-10 rounded-lg shadow-sm" />
+    <div className="flex flex-col min-h-screen bg-[#f4f6fa] text-foreground">
+      {/* TOPBAR */}
+      <header className="sticky top-0 z-20 bg-white border-b border-border px-6 py-3 flex items-center justify-between shadow-sm">
+        <div className="flex items-center gap-3">
+          <img src="/logo.png" alt="Mera Digital" className="w-10 h-10 rounded-full shadow-sm" />
+          <div className="leading-tight hidden sm:block">
+            <p className="font-bold tracking-wide">Mera Digital</p>
+            <p className="font-bold text-orange-500 tracking-wide -mt-0.5">Pay</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="h-9 w-9 rounded-full bg-sidebar-accent flex items-center justify-center text-sidebar-foreground border cursor-pointer hover:bg-gray-100">
+             <User className="h-5 w-5 text-gray-600" />
+          </div>
+        </div>
+      </header>
+
+      <div className="flex flex-1 overflow-hidden h-[calc(100vh-65px)]">
+        {/* SIDEBAR */}
+        <aside
+          className={`${collapsed ? "w-16" : "w-[260px]"} h-full flex-shrink-0 bg-[#fdfdfd] text-sidebar-foreground transition-all duration-300 flex flex-col border-r border-sidebar-border`}
+        >
           {!collapsed && (
-            <div className="leading-tight">
-              <p className="font-bold tracking-wide">Mera Digital</p>
-              <p className="font-bold text-sky-500 tracking-wide -mt-0.5">Pay</p>
+            <div className="px-4 py-4 flex items-center gap-3 bg-[#f3f4f6] border-b border-sidebar-border relative">
+              <div className="h-10 w-10 rounded-full bg-sidebar-accent flex items-center justify-center overflow-hidden border border-gray-200">
+                <img src="https://i.pravatar.cc/150?img=11" alt="Profile" className="h-full w-full object-cover" />
+              </div>
+              <div className="text-sm">
+                <p className="font-semibold text-gray-800">Hello Admin</p>
+                <p className="text-[11px] text-gray-500 font-medium">Account Balance - <span className="text-black">0 ₹</span></p>
+              </div>
+              <button suppressHydrationWarning onClick={() => setCollapsed(true)} className="absolute right-2 top-5 text-gray-400 hover:text-gray-600 bg-white rounded-full p-0.5 shadow-sm border border-gray-200">
+                <ChevronLeft className="h-3 w-3" />
+              </button>
             </div>
           )}
-        </div>
-
-        {!collapsed && (
-          <div className="px-4 py-4 flex items-center gap-3 border-b border-sidebar-border">
-            <div className="h-11 w-11 rounded-full bg-sidebar-accent flex items-center justify-center">
-              <User className="h-5 w-5" />
-            </div>
-            <div className="text-sm">
-              <p className="font-semibold">Hello Admin</p>
-              <p className="text-xs opacity-70">Account Balance - ₹0</p>
-            </div>
-          </div>
-        )}
 
         <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-1">
           <SidebarItem
@@ -314,6 +346,7 @@ function Dashboard() {
             return (
             <div key={g.label}>
               <button
+                suppressHydrationWarning
                 onClick={() => {
                   if (isSingleItem) {
                     setActive(g.items[0]);
@@ -322,7 +355,7 @@ function Dashboard() {
                   }
                 }}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-colors ${
-                  isActive ? "bg-accent text-accent-foreground" : "hover:bg-sidebar-accent"
+                  isActive ? "bg-[#1C2256] text-white font-semibold shadow-sm" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                 }`}
               >
                 <g.icon className="h-4 w-4 flex-shrink-0" />
@@ -341,12 +374,13 @@ function Dashboard() {
                 <div className="ml-9 mt-1 mb-2 space-y-0.5 border-l border-sidebar-border pl-3">
                   {g.items.map((it) => (
                     <button
+                      suppressHydrationWarning
                       key={it}
                       onClick={() => setActive(it)}
                       className={`block w-full text-left text-xs py-1.5 px-2 rounded transition-colors ${
                         active === it
-                          ? "bg-accent text-accent-foreground"
-                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent"
+                          ? "bg-[#1C2256] text-white font-semibold shadow-sm"
+                          : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                       }`}
                     >
                       {it}
@@ -359,6 +393,7 @@ function Dashboard() {
         </nav>
 
         <button
+          suppressHydrationWarning
           onClick={() => {
             localStorage.removeItem("token");
             window.location.href = "/login";
@@ -369,6 +404,7 @@ function Dashboard() {
           {!collapsed && "Logout"}
         </button>
         <button
+          suppressHydrationWarning
           onClick={() => setCollapsed(!collapsed)}
           className="m-3 flex items-center justify-center gap-2 rounded-md bg-sidebar-accent py-2 text-xs hover:bg-sidebar-accent/70 transition-colors"
         >
@@ -378,47 +414,32 @@ function Dashboard() {
       </aside>
 
       {/* MAIN */}
-      <main className="flex-1 min-w-0">
-        {/* TOPBAR */}
-        <header className="sticky top-0 z-10 bg-card border-b border-border px-6 py-3 flex items-center justify-between">
+      <main className="flex-1 min-w-0 h-full overflow-y-auto bg-gray-50/30">
+        {/* HEADER SECTION */}
+        <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">Dashboard</h1>
-            <p className="text-xs text-muted-foreground">Welcome back, Admin · Mera Digital Pay API Panel</p>
+            <h1 className="text-xl font-bold text-[#0B1B36]">Dashboard</h1>
+            <p className="text-xs text-gray-500 mt-0.5">Welcome back, Admin · Mera Digital Pay API Panel</p>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-2 bg-muted px-3 py-1.5 rounded-md text-sm">
-              <Search className="h-4 w-4 text-muted-foreground" />
-              <input className="bg-transparent outline-none w-48" placeholder="Search services..." />
+          <div className="flex items-center gap-4">
+            <div className="relative hidden md:block">
+              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input 
+                type="text" 
+                placeholder="Search services..." 
+                className="pl-9 pr-4 py-2 bg-slate-100/70 border-none rounded-lg text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
+              />
             </div>
-            <button className="relative h-9 w-9 rounded-full bg-muted flex items-center justify-center hover:bg-secondary">
+            <button className="relative p-2 bg-slate-100/70 rounded-full text-gray-600 hover:text-gray-900 transition-colors">
               <Bell className="h-4 w-4" />
-              <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-destructive" />
+              <span className="absolute top-1.5 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-white"></span>
             </button>
-            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
-              A
-            </div>
           </div>
         </header>
 
         <div className="p-6 space-y-6">
-
           {active === "Dashboard" ? (
             <>
-          {/* PANEL NAVIGATION */}
-          <section>
-            <Link to="/panel" className="group bg-card rounded-xl border border-border p-5 flex items-center gap-4 hover:shadow-xl hover:-translate-y-1 transition-all block">
-              <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform flex-shrink-0">
-                <Users className="h-7 w-7" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-base">Admin Operations & Control Panel</h3>
-                <p className="text-xs text-muted-foreground mt-0.5 truncate">
-                  Manage partners, services, wallet funds, payouts, banking services, staff management, website settings and reports.
-                </p>
-              </div>
-              <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all flex-shrink-0" />
-            </Link>
-          </section>
 
           {/* STAT CARDS */}
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -459,19 +480,18 @@ function Dashboard() {
 
           {/* PARTNER SUMMARY */}
           <section className="mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h2 className="font-semibold text-sm text-[#1C2256]">
-                Company partner summary Mera Digital pay
-              </h2>
-              <div className="flex gap-2">
-                <DateInput />
-                <DateInput />
-              </div>
-            </div>
+            <h2 className="font-semibold text-sm text-[#1C2256] mb-4">
+              Company partner summary Mera Digital pay
+            </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-5">
               {partnerSummary.map((p) => (
                 <SummaryTile key={p.label} label={p.label} value={p.value} icon={p.icon} />
               ))}
+            </div>
+
+            <div className="flex gap-2 mb-4">
+              <DateInput />
+              <DateInput />
             </div>
 
             {/* CHARTS */}
@@ -519,21 +539,21 @@ function Dashboard() {
           </section>
 
           {/* MONTHLY CHART */}
-          <section className="bg-card rounded-xl border border-border p-5">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-base">Monthly Service Volume</h2>
-              <div className="flex gap-2">
-                <DateInput />
-                <DateInput />
-              </div>
+          <section className="bg-card rounded-xl border border-border p-5 relative mt-4">
+            <div className="absolute top-5 left-5 z-10 flex gap-2">
+              <DateInput />
+              <DateInput />
             </div>
-            <ResponsiveContainer width="100%" height={320}>
-              <BarChart data={monthlyAmounts}>
+            <ResponsiveContainer width="100%" height={450}>
+              <BarChart data={monthlyAmounts} margin={{ top: 140, right: 10, left: 0, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.92 0.013 255)" />
-                <XAxis dataKey="day" tick={{ fontSize: 10 }} />
+                <XAxis dataKey="day" tick={{ fontSize: 10 }} xAxisId={0} />
+                <XAxis dataKey="label" xAxisId={1} orientation="top" tick={{ fontSize: 8, angle: -90, textAnchor: 'start', dx: 3, dy: -5 }} interval={0} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="amount" fill="oklch(0.32 0.16 265)" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="amount" fill="#1C2256" radius={[3, 3, 0, 0]} xAxisId={0}>
+                  <LabelList dataKey="amount" position="top" offset={10} fontSize={8} fill="#000" />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </section>
@@ -548,19 +568,20 @@ function Dashboard() {
 
         </div>
       </main>
+      </div>
     </div>
   );
 }
 
 /* --------------------------- SUB COMPONENTS --------------------------- */
-function SidebarItem({
-  icon: Icon, label, collapsed, active, onClick,
-}: { icon: any; label: string; collapsed: boolean; active?: boolean; onClick?: () => void }) {
+function SidebarItem(props: { icon: any; label: string; collapsed: boolean; active?: boolean; onClick?: () => void }) {
+  const { icon: Icon, label, collapsed, active, onClick } = props;
   return (
     <button
+      suppressHydrationWarning
       onClick={onClick}
       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-colors ${
-        active ? "bg-accent text-accent-foreground font-semibold" : "hover:bg-sidebar-accent"
+        active ? "bg-[#1C2256] text-white font-semibold shadow-sm" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
       }`}
     >
       <Icon className="h-4 w-4" />
@@ -1222,6 +1243,12 @@ function ApiDocsPage() {
     Recharge: [
       {
         method: "POST",
+
+
+
+
+
+
         name: "Fetch Plans",
         path: "https://api.meradigitalpay.com/api/v1/recharge/plans",
         desc: "Fetch available prepaid recharge plans for an operator and circle.",
@@ -1254,35 +1281,55 @@ function ApiDocsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <section className="bg-card rounded-xl border border-border p-6">
-        <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-          <FileText className="h-5 w-5 text-blue-500" /> API Developer Guide
-        </h2>
-        <p className="text-sm text-muted-foreground mb-6">
-          Welcome to the Mera Digital Pay API documentation. Integrate AEPS, BBPS, DMT, and other services seamlessly using your API Panel Keys.
-        </p>
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 p-6">
+      {/* HEADER SECTION */}
+      <section className="relative overflow-hidden rounded-2xl bg-[#0f172a] text-white p-8 lg:p-10 shadow-2xl border border-slate-800">
+        <div className="absolute top-0 right-0 -mt-16 -mr-16 opacity-20 pointer-events-none">
+          <div className="w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        </div>
+        <div className="relative z-10 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wide uppercase mb-4">
+            <Globe className="h-3.5 w-3.5" /> Developer Hub
+          </div>
+          <h2 className="text-3xl lg:text-4xl font-extrabold mb-4 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
+            API Developer Guide
+          </h2>
+          <p className="text-slate-400 text-lg mb-8 leading-relaxed max-w-2xl">
+            Integrate AEPS, BBPS, DMT, and other services seamlessly using your API Panel Keys. Build powerful financial applications with our robust infrastructure.
+          </p>
 
-        <div className="bg-blue-50 text-blue-800 p-4 rounded-lg border border-blue-200">
-          <h4 className="font-semibold text-sm mb-1">Authentication Header</h4>
-          <p className="text-xs mb-2 opacity-80">All API requests must include your Secret Key in the Authorization header.</p>
-          <code className="text-xs bg-white px-2 py-1 rounded shadow-sm border border-blue-100 font-mono">Authorization: Bearer YOUR_SECRET_KEY</code>
+          <div className="bg-slate-900/50 backdrop-blur-md rounded-xl p-5 border border-slate-700 shadow-inner">
+            <h4 className="font-semibold text-sm mb-2 text-slate-200 flex items-center gap-2">
+              <Lock className="h-4 w-4 text-emerald-400" /> Authentication Header
+            </h4>
+            <p className="text-sm text-slate-400 mb-3">All API requests must include your Secret Key in the Authorization header.</p>
+            <div className="flex items-center justify-between bg-[#0B0F19] rounded-lg p-3 border border-slate-800">
+              <code className="text-sm font-mono text-emerald-400">Authorization: Bearer YOUR_SECRET_KEY</code>
+              <button className="text-slate-400 hover:text-white transition-colors" title="Copy to clipboard">
+                <FileText className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="flex flex-col md:flex-row gap-6">
-        {/* Sidebar */}
-        <div className="w-full md:w-64 shrink-0">
-          <div className="bg-card border border-border rounded-xl overflow-hidden sticky top-6">
-            <div className="p-4 bg-muted/50 border-b border-border">
-              <h3 className="font-semibold text-sm">Categories</h3>
-            </div>
-            <div className="p-2">
+      <div className="flex flex-col lg:flex-row gap-8">
+        {/* SIDEBAR NAVIGATION */}
+        <div className="w-full lg:w-64 shrink-0">
+          <div className="sticky top-24 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <h3 className="font-bold text-gray-900 mb-4 px-2 flex items-center gap-2">
+              <Layers className="h-5 w-5 text-indigo-500" /> Categories
+            </h3>
+            <div className="flex flex-col space-y-1">
               {categories.map(cat => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${activeCategory === cat ? 'bg-indigo-50 text-indigo-700' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    activeCategory === cat 
+                      ? 'bg-indigo-50 text-indigo-700 shadow-sm ring-1 ring-indigo-100' 
+                      : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                  }`}
                 >
                   {cat}
                 </button>
@@ -1291,30 +1338,64 @@ function ApiDocsPage() {
           </div>
         </div>
 
-        {/* Content */}
-        <div className="flex-1 space-y-6">
-          <h2 className="text-xl font-bold border-b border-border pb-3 mb-4">{activeCategory} APIs</h2>
+        {/* ENDPOINTS CONTENT */}
+        <div className="flex-1 space-y-8 pb-12">
+          <div className="flex items-center justify-between border-b border-gray-200 pb-4">
+            <h2 className="text-2xl font-bold text-gray-900">{activeCategory} APIs</h2>
+            <span className="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{(endpoints as any)[activeCategory].length} Endpoints</span>
+          </div>
+          
           {(endpoints as any)[activeCategory].map((ep: any, idx: number) => (
-            <section key={idx} className="bg-card rounded-xl border border-border overflow-hidden">
-              <div className="border-b border-border bg-muted/30 px-6 py-4">
-                <h3 className="font-bold text-base flex items-center gap-2">
-                  <span className={`px-2 py-1 rounded text-xs font-bold tracking-wider ${ep.method === 'GET' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'}`}>
+            <section key={idx} className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition-all hover:shadow-md">
+              <div className="border-b border-gray-100 bg-gray-50/50 px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-bold text-lg text-gray-900 flex items-center gap-3">
+                    {ep.name}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">{ep.desc}</p>
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <div className="flex items-center gap-3 mb-6 bg-gray-100/50 p-2 rounded-lg border border-gray-100 overflow-x-auto">
+                  <span className={`px-3 py-1 rounded-md text-xs font-bold tracking-wider shrink-0 ${
+                    ep.method === 'GET' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'
+                  }`}>
                     {ep.method}
                   </span>
-                  {ep.name}
-                </h3>
-                <p className="text-xs font-mono mt-2 text-muted-foreground">{ep.path}</p>
-              </div>
-              <div className="p-6">
-                <p className="text-sm text-muted-foreground mb-4">{ep.desc}</p>
-                
+                  <code className="text-sm font-mono text-gray-700 whitespace-nowrap">{ep.path}</code>
+                  <div className="flex-1"></div>
+                  <button className="text-gray-400 hover:text-gray-700 bg-white shadow-sm border border-gray-200 p-1.5 rounded-md shrink-0 transition-colors">
+                    <FileText className="h-4 w-4" />
+                  </button>
+                </div>
+
                 {ep.body && (
-                  <>
-                    <h4 className="font-semibold text-sm mb-2">Request Body</h4>
-                    <div className="bg-[#1e1e1e] text-[#d4d4d4] p-4 rounded-lg font-mono text-xs overflow-x-auto">
-                      <pre>{ep.body}</pre>
+                  <div className="mt-4">
+                    <h4 className="font-semibold text-sm text-gray-700 mb-3">Request Body Example</h4>
+                    <div className="rounded-xl overflow-hidden bg-[#1E1E1E] shadow-inner border border-gray-800">
+                      <div className="flex items-center px-4 py-2 bg-[#2D2D2D] border-b border-[#404040]">
+                        <div className="flex gap-1.5">
+                          <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
+                          <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
+                          <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+                        </div>
+                        <div className="ml-4 text-xs text-gray-400 font-mono">application/json</div>
+                      </div>
+                      <div className="p-4 overflow-x-auto">
+                        <pre className="text-[13px] leading-relaxed font-mono text-[#E6E6E6]">
+                          {ep.body.split('\\n').map((line: string, i: number) => {
+                            let highlighted = line;
+                            highlighted = highlighted.replace(/"([^"]+)":/g, '<span class="text-[#9CDCFE]">"$1"</span>:');
+                            highlighted = highlighted.replace(/: "([^"]+)"/g, ': <span class="text-[#CE9178]">"$1"</span>');
+                            return (
+                              <div key={i} dangerouslySetInnerHTML={{ __html: highlighted }} />
+                            );
+                          })}
+                        </pre>
+                      </div>
                     </div>
-                  </>
+                  </div>
                 )}
               </div>
             </section>
@@ -1324,4 +1405,3 @@ function ApiDocsPage() {
     </div>
   );
 }
-

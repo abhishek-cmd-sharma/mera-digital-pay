@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import API_BASE from "../config";
 import {
   Users, UserPlus, Key, Handshake, ShieldCheck, Layers, Plus, UserCheck,
   Clock, CheckCircle2, XCircle, Trash2, Settings, Package, FileText,
@@ -472,7 +473,7 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
   const [actionLoading, setActionLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState<{type:'success'|'error', text:string}|null>(null);
   const kyc = partner.kyc;
-  const API = 'https://api.meradigitalpay.com/api/v1/config';
+  const API = `${API_BASE}/api/v1/config`;
   const token = localStorage.getItem('token');
   const headers = { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
 
@@ -491,7 +492,7 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
   const kycStatus = partner.kycStatus || kyc?.status || 'pending';
 
   // Resolve relative /uploads/... paths to full backend URL
-  const BACKEND = 'https://api.meradigitalpay.com';
+  const BACKEND = `${API_BASE}`;
   const resolveUrl = (url: string | undefined) => {
     if (!url) return undefined;
     if (url.startsWith('http')) return url;
@@ -500,14 +501,14 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
 
   // Exactly matching partner KYC form fields (all 9 docs)
   const docs = [
-    { label: 'आधार कार्ड Front', url: resolveUrl(kyc?.aadharFrontImage) },
-    { label: 'आधार कार्ड Back', url: resolveUrl(kyc?.aadharBackImage) },
-    { label: 'PAN Card', url: resolveUrl(kyc?.panImage) },
+    { label: 'आधार कार्ड Front', url: resolveUrl(kyc?.aadharFrontImage), gps: kyc?.aadharFrontLocation },
+    { label: 'आधार कार्ड Back', url: resolveUrl(kyc?.aadharBackImage), gps: kyc?.aadharBackLocation },
+    { label: 'PAN Card', url: resolveUrl(kyc?.panImage), gps: kyc?.panLocation },
     { label: 'GST Certificate', url: resolveUrl(kyc?.gstImage) },
     { label: 'UDYAM Certificate', url: resolveUrl(kyc?.udyamImage) },
     { label: 'Cancelled Cheque', url: resolveUrl(kyc?.cancelledChequeImage) },
     { label: 'Company Logo', url: resolveUrl(kyc?.companyLogo) },
-    { label: 'Office GPS Photo', url: resolveUrl(kyc?.officePhoto) },
+    { label: 'Office GPS Photo', url: resolveUrl(kyc?.officePhoto), gps: kyc?.shopPhotoLocation || kyc?.selfieLocation },
   ];
   const videoUrl = resolveUrl(kyc?.videoKycUrl);
 
@@ -549,11 +550,13 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
                 { label: 'Mobile', value: partner.mobile },
                 { label: 'Partner Type', value: partner.userCategory },
                 { label: 'Company', value: partner.companyName || kyc?.companyName || '—' },
-                { label: 'State', value: partner.state || '—' },
-                { label: 'City', value: partner.city || '—' },
+                { label: 'State', value: partner.state || kyc?.personalState || kyc?.shopState || '—' },
+                { label: 'City', value: partner.city || kyc?.personalDistrict || kyc?.shopDistrict || '—' },
                 { label: 'PAN', value: partner.panNumber || kyc?.panNumber || '—' },
                 { label: 'Aadhaar', value: partner.aadhaarNumber || kyc?.aadharNumber || '—' },
                 { label: 'GST', value: kyc?.gstNumber || partner.gstNumber || '—' },
+                { label: 'Date of Birth', value: kyc?.dob || kyc?.aadharRawData?.dob || kyc?.aadharRawData?.date_of_birth || '—' },
+                { label: 'Gender', value: kyc?.gender || kyc?.aadharRawData?.gender || '—' },
                 { label: 'Registered On', value: partner.createdAt ? new Date(partner.createdAt).toLocaleDateString('en-IN') : '—' },
                 { label: 'Account Status', value: partner.status || '—' },
               ].map(f => (
@@ -587,6 +590,64 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
                   </div>
                 </div>
               )}
+
+              {/* API Verified Data */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">API Verified Data</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="bg-indigo-50/50 rounded-lg p-3 border border-indigo-100">
+                    <p className="text-[10px] font-semibold text-indigo-600 uppercase">Verified PAN Name</p>
+                    <p className="text-sm font-bold mt-1">{kyc.verifiedPanName || '—'}</p>
+                    {kyc.panRawData && (
+                      <details className="mt-2 text-xs">
+                        <summary className="cursor-pointer text-indigo-500 font-medium">View Raw Data</summary>
+                        <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.panRawData, null, 2)}</pre>
+                      </details>
+                    )}
+                  </div>
+                  
+                  <div className="bg-emerald-50/50 rounded-lg p-3 border border-emerald-100">
+                    <p className="text-[10px] font-semibold text-emerald-600 uppercase">Verified Aadhaar Name</p>
+                    <p className="text-sm font-bold mt-1">{kyc.verifiedAadharName || '—'}</p>
+                    {(kyc.aadharRawData?.profile_image || (kyc.aadharRawData?.photo_link && kyc.aadharRawData.photo_link !== "[Base64 Image Omitted]")) && (
+                      <img src={kyc.aadharRawData?.profile_image ? `data:image/jpeg;base64,${kyc.aadharRawData.profile_image}` : (kyc.aadharRawData.photo_link.startsWith('http') ? kyc.aadharRawData.photo_link : `data:image/jpeg;base64,${kyc.aadharRawData.photo_link}`)} alt="Aadhaar Photo" className="mt-2 w-16 h-16 rounded object-cover border shadow-sm" />
+                    )}
+                    {kyc.aadharRawData && (
+                      <details className="mt-2 text-xs">
+                        <summary className="cursor-pointer text-emerald-500 font-medium">View Raw Data</summary>
+                        <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.aadharRawData, null, 2)}</pre>
+                      </details>
+                    )}
+                  </div>
+                  
+                  <div className="bg-blue-50/50 rounded-lg p-3 border border-blue-100">
+                    <p className="text-[10px] font-semibold text-blue-600 uppercase">Verified Bank Details</p>
+                    <p className="text-sm font-bold mt-1">{kyc.verifiedBankName || kyc.verifiedBankUserName || kyc.accountHolderName || kyc.bankAccount?.accountHolderName || '—'}</p>
+                    <p className="text-xs text-muted-foreground">{kyc.bankName || kyc.bankAccount?.bankName || ''}</p>
+                    {(kyc.bankRawData || kyc.bankAccount?.rawData) && (
+                      <details className="mt-2 text-xs">
+                        <summary className="cursor-pointer text-blue-500 font-medium">View Raw Data</summary>
+                        <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.bankRawData || kyc.bankAccount?.rawData, null, 2)}</pre>
+                      </details>
+                    )}
+                  </div>
+                  
+                  {/* GST Verified Data (If any) */}
+                  {(kyc.gstRawData || kyc.gstKyc?.rawData || partner.gstNumber) && (
+                    <div className="bg-amber-50/50 rounded-lg p-3 border border-amber-100">
+                      <p className="text-[10px] font-semibold text-amber-600 uppercase">Verified GST</p>
+                      <p className="text-sm font-bold mt-1">{kyc.verifiedGstName || kyc.gstKyc?.legalName || partner.companyName || '—'}</p>
+                      <p className="text-xs text-muted-foreground">{kyc.gstNumber || kyc.gstKyc?.gstin || partner.gstNumber || ''}</p>
+                      {(kyc.gstRawData || kyc.gstKyc?.rawData) && (
+                        <details className="mt-2 text-xs">
+                          <summary className="cursor-pointer text-amber-500 font-medium">View Raw Data</summary>
+                          <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.gstRawData || kyc.gstKyc?.rawData, null, 2)}</pre>
+                        </details>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
 
               {/* References */}
               {(kyc.femaleReferenceName || kyc.maleReferenceName) && (
@@ -626,7 +687,14 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
                         onError={(e: any) => { e.target.src = ''; e.target.style.display = 'none'; }} />
                       <div className="p-2 flex items-center justify-between">
                         <span className="text-xs font-medium">{doc.label}</span>
-                        <span className="text-[10px] text-blue-500 group-hover:underline">View ↗</span>
+                        <div className="flex items-center gap-2">
+                          {doc.gps && doc.gps.lat ? (
+                            <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(`https://maps.google.com/?q=${doc.gps.lat},${doc.gps.lng}`, '_blank'); }} className="text-[10px] text-emerald-600 hover:underline bg-emerald-50 px-1.5 py-0.5 rounded relative z-10">GPS 📍</button>
+                          ) : (
+                            <span className="text-[10px] text-gray-400 bg-gray-50 px-1.5 py-0.5 rounded border border-gray-100 cursor-not-allowed">No GPS</span>
+                          )}
+                          <span className="text-[10px] text-blue-500 group-hover:underline">View ↗</span>
+                        </div>
                       </div>
                     </a>
                   ) : (
@@ -736,11 +804,11 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
   );
 }
 
-function PartnerListPage({ activePage, searchQuery, setActivePage }: { activePage: string; searchQuery: string; setActivePage?: (p: string) => void }) {
+export function PartnerListPage({ activePage, searchQuery, setActivePage }: { activePage: string; searchQuery: string; setActivePage?: (p: string) => void }) {
   const [partners, setPartners] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPartner, setSelectedPartner] = useState<any>(null);
-  const API = 'https://api.meradigitalpay.com/api/v1/config';
+  const API = `${API_BASE}/api/v1/config`;
   const token = localStorage.getItem('token');
 
   const fetchPartners = () => {
@@ -886,7 +954,7 @@ function PartnerListPage({ activePage, searchQuery, setActivePage }: { activePag
 }
 
 
-function AddPartnerPage() {
+export function AddPartnerPage() {
   const [packages, setPackages] = useState<any[]>([]);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -894,7 +962,7 @@ function AddPartnerPage() {
   const [result, setResult] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
-    fetch('https://api.meradigitalpay.com/api/v1/packages')
+    fetch(`${API_BASE}/api/v1/packages`)
       .then(res => res.json())
       .then(data => { if (data.success && data.data) setPackages(data.data); })
       .catch(err => console.error("Failed to fetch packages:", err));
@@ -928,7 +996,7 @@ function AddPartnerPage() {
     const token = localStorage.getItem("token");
     setSubmitting(true);
     try {
-      const res = await fetch("https://api.meradigitalpay.com/api/v1/config/partners", {
+      const res = await fetch(`${API_BASE}/api/v1/config/partners`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify(payload)
@@ -1136,13 +1204,24 @@ function AddPartnerPage() {
 
 
 
-function AdhikariPage() {
+export function AdhikariPage() {
   const [adhikaris, setAdhikaris] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedRoles, setSelectedRoles] = useState<string[]>([
+    "Customer", "Retailer", "Distributor", "Franchise", "District franchise"
+  ]);
+
+  const toggleRole = (role: string) => {
+    if (selectedRoles.includes(role)) {
+      setSelectedRoles(selectedRoles.filter(r => r !== role));
+    } else {
+      setSelectedRoles([...selectedRoles, role]);
+    }
+  };
 
   useEffect(() => {
     const token = localStorage.getItem('token');
-    fetch('https://api.meradigitalpay.com/api/v1/config/users', {
+    fetch(`${API_BASE}/api/v1/config/users`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -1188,13 +1267,38 @@ function AdhikariPage() {
 
 
 
+  const filteredAdhikaris = adhikaris.filter(a => selectedRoles.includes(a.category));
+
   return (
-    <>
-      <section className="bg-card rounded-xl border border-border p-4 flex items-center justify-between">
-        <h2 className="font-semibold text-base">All Adhikari / Users</h2>
-        <span className="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">{adhikaris.length} Total</span>
+    <div className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-2xl font-bold text-slate-800">All Adhikari / Users</h2>
+        <p className="text-sm text-slate-500">Select roles to filter and view their details</p>
+      </div>
+
+      {/* Role Filters */}
+      <div className="flex flex-wrap gap-4">
+        {["Customer", "Retailer", "Distributor", "Franchise", "District franchise"].map(role => (
+          <label 
+            key={role} 
+            className="flex items-center gap-3 border-2 border-dashed border-slate-300 rounded-lg px-4 py-3 cursor-pointer hover:border-indigo-400 transition-colors bg-white shadow-sm"
+          >
+            <input 
+              type="checkbox" 
+              className="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" 
+              checked={selectedRoles.includes(role)}
+              onChange={() => toggleRole(role)}
+            />
+            <span className="font-semibold text-slate-700">{role}</span>
+          </label>
+        ))}
+      </div>
+
+      <section className="bg-card rounded-xl border border-border p-4 flex items-center justify-between shadow-sm">
+        <h2 className="font-semibold text-base">Filtered Results</h2>
+        <span className="text-xs bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-semibold">{filteredAdhikaris.length} Users</span>
       </section>
-      <section className="bg-card rounded-xl border border-border overflow-hidden">
+      <section className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -1207,13 +1311,13 @@ function AdhikariPage() {
             <tbody>
               {loading ? (
                 <tr><td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">Loading...</td></tr>
-              ) : adhikaris.length === 0 ? (
-                <tr><td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">No Adhikaris / Users found</td></tr>
-              ) : adhikaris.map((a, idx) => (
+              ) : filteredAdhikaris.length === 0 ? (
+                <tr><td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">No users found for selected roles</td></tr>
+              ) : filteredAdhikaris.map((a, idx) => (
                 <tr key={a.id + idx} className={`border-b border-border hover:bg-muted/30 transition-colors ${idx % 2 === 0 ? "bg-background" : ""}`}>
-                  <td className="px-4 py-3 font-mono text-xs">{a.id}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-indigo-600 font-medium">{a.id}</td>
                   <td className="px-4 py-3 font-medium">{a.name}</td>
-                  <td className="px-4 py-3"><span className="px-2 py-0.5 rounded text-xs font-semibold bg-muted">{a.category}</span></td>
+                  <td className="px-4 py-3"><span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 border border-slate-200">{a.category}</span></td>
                   <td className="px-4 py-3 font-mono text-xs">{a.mobile}</td>
                   <td className="px-4 py-3 text-xs">{a.district}</td>
                   <td className="px-4 py-3 text-xs">{a.state}</td>
@@ -1225,12 +1329,12 @@ function AdhikariPage() {
           </table>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
 
-function KYCPage({ activePage }: { activePage: string }) {
+export function KYCPage({ activePage }: { activePage: string }) {
   const filtered = activePage === "Pending AEPS KYC" ? kycTableData.filter(k => k.status === "Pending") :
     activePage === "Approve AEPS KYC" ? kycTableData.filter(k => k.status === "Approved") :
       activePage === "Reject AEPS KYC" ? kycTableData.filter(k => k.status === "Rejected") :
@@ -2054,7 +2158,7 @@ function ApiKeysPage() {
 
   const fetchKeys = async () => {
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/api-keys');
+      const res = await fetch(`${API_BASE}/api/v1/api-keys`);
       const data = await res.json();
       if (data.status === 'success' && data.data) {
         setKeys(data.data);
@@ -2072,7 +2176,7 @@ function ApiKeysPage() {
     if (!confirm("Are you sure you want to regenerate your keys? Old keys will immediately stop working!")) return;
     setLoading(true);
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/api-keys/regenerate', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/v1/api-keys/regenerate`, { method: 'POST' });
       const data = await res.json();
       if (data.status === 'success' && data.data) {
         setKeys(data.data);
@@ -2137,7 +2241,7 @@ function IpWhitelistingPage() {
 
   const fetchIps = async () => {
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/api-keys');
+      const res = await fetch(`${API_BASE}/api/v1/api-keys`);
       const data = await res.json();
       if (data.status === 'success' && data.data) {
         setIps(data.data.whitelistedIps || []);
@@ -2154,7 +2258,7 @@ function IpWhitelistingPage() {
   const handleAdd = async () => {
     if (!newIp) return;
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/api-keys/whitelist', {
+      const res = await fetch(`${API_BASE}/api/v1/api-keys/whitelist`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ip: newIp })
@@ -2172,7 +2276,7 @@ function IpWhitelistingPage() {
   const handleRemove = async (ip: string) => {
     if (!confirm("Remove IP?")) return;
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/api-keys/whitelist', {
+      const res = await fetch(`${API_BASE}/api/v1/api-keys/whitelist`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ip })
@@ -2231,28 +2335,28 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Cash Withdrawal",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/cash-withdrawal",
+        path: `${API_BASE}/api/v1/aeps/cash-withdrawal`,
         desc: "Perform a cash withdrawal using Aadhaar number and biometric data.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "transactionAmount": "500",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Balance Enquiry",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/balance-enquiry",
+        path: `${API_BASE}/api/v1/aeps/balance-enquiry`,
         desc: "Check the account balance linked to an Aadhaar number.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Mini Statement",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/mini-statement",
+        path: `${API_BASE}/api/v1/aeps/mini-statement`,
         desc: "Fetch the last 10 transactions of an Aadhaar linked bank account.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Aadhaar Pay",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/aadhaar-pay",
+        path: `${API_BASE}/api/v1/aeps/aadhaar-pay`,
         desc: "Withdraw cash securely using Aadhaar Pay beyond normal AEPS limits.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "transactionAmount": "5000",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       }
@@ -2261,14 +2365,14 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Fetch Bill",
-        path: "https://api.meradigitalpay.com/api/v1/bbps/viewbill",
+        path: `${API_BASE}/api/v1/bbps/viewbill`,
         desc: "Fetch the current outstanding bill amount for a customer.",
         body: `{\n  "billerId": "MSEB00000MAH",\n  "customerParams": [\n    { "name": "Consumer Number", "value": "123456789" }\n  ]\n}`
       },
       {
         method: "POST",
         name: "Pay Bill",
-        path: "https://api.meradigitalpay.com/api/v1/bbps/paybill",
+        path: `${API_BASE}/api/v1/bbps/paybill`,
         desc: "Pay a utility bill (Electricity, Water, DTH, etc.) through the Bharat Bill Payment System.",
         body: `{\n  "billerId": "MSEB00000MAH",\n  "customerParams": [\n    { "name": "Consumer Number", "value": "123456789" }\n  ],\n  "amount": "1500"\n}`
       }
@@ -2277,21 +2381,21 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Remitter Login / Details",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/login-remitter",
+        path: `${API_BASE}/api/v1/dmt/login-remitter`,
         desc: "Login a remitter or check if the sender exists by their mobile number.",
         body: `{\n  "remitterMobile": "9876543210"\n}`
       },
       {
         method: "POST",
         name: "Add Beneficiary",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/add-bene",
+        path: `${API_BASE}/api/v1/dmt/add-bene`,
         desc: "Register a new beneficiary account to the sender's mobile number.",
         body: `{\n  "remitterMobile": "9876543210",\n  "beneficiaryName": "Jane Doe",\n  "accountNumber": "98765432100",\n  "ifsc": "HDFC0001234"\n}`
       },
       {
         method: "POST",
         name: "Do Transaction",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/do-transaction",
+        path: `${API_BASE}/api/v1/dmt/do-transaction`,
         desc: "Initiate a Domestic Money Transfer to a beneficiary bank account.",
         body: `{\n  "remitterMobile": "9876543210",\n  "beneficiaryId": "BEN123456",\n  "amount": "2000",\n  "channel": "IMPS"\n}`
       }
@@ -2300,14 +2404,14 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Fetch Plans",
-        path: "https://api.meradigitalpay.com/api/v1/recharge/plans",
+        path: `${API_BASE}/api/v1/recharge/plans`,
         desc: "Fetch available prepaid recharge plans for an operator and circle.",
         body: `{\n  "operatorCode": "AT",\n  "circleCode": "1"\n}`
       },
       {
         method: "POST",
         name: "Process Recharge",
-        path: "https://api.meradigitalpay.com/api/v1/recharge/process",
+        path: `${API_BASE}/api/v1/recharge/process`,
         desc: "Perform a mobile or DTH recharge.",
         body: `{\n  "mobileNumber": "9876543210",\n  "operatorCode": "AT",\n  "amount": "299",\n  "referenceId": "UNIQUE_REQ_123"\n}`
       }
@@ -2316,14 +2420,14 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Create Partner",
-        path: "https://api.meradigitalpay.com/api/v1/admin/partners",
+        path: `${API_BASE}/api/v1/admin/partners`,
         desc: "Creates a new partner and assigns a package.",
         body: `{\n  "firstName": "John",\n  "lastName": "Doe",\n  "mobile": "9876543210",\n  "email": "john@example.com",\n  "packageId": "60d5ecb7...",\n  "userCategory": "Api partner"\n}`
       },
       {
         method: "GET",
         name: "Fetch Packages",
-        path: "https://api.meradigitalpay.com/api/v1/packages",
+        path: `${API_BASE}/api/v1/packages`,
         desc: "Retrieves the list of all available service packages.",
         body: null
       }
@@ -2406,7 +2510,7 @@ function PackageManagePage({ activePage }: { activePage: string }) {
   const [packages, setPackages] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch('https://api.meradigitalpay.com/api/v1/packages')
+    fetch(`${API_BASE}/api/v1/packages`)
       .then(res => res.json())
       .then(data => {
         if (data.success && data.data) {
@@ -2477,7 +2581,7 @@ function AddPackagePage() {
     };
 
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/packages', {
+      const res = await fetch(`${API_BASE}/api/v1/packages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -2521,6 +2625,306 @@ function AddPackagePage() {
   );
 }
 
+export function PartnerManagementPage() {
+  const [partners, setPartners] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedPartner, setSelectedPartner] = useState<any>(null);
+  const [manageAction, setManageAction] = useState<string | null>(null);
+  const [selectedWallet, setSelectedWallet] = useState<'main' | 'aeps'>('main');
+  const [amount, setAmount] = useState('');
+  const [remark, setRemark] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
+  const API = `${API_BASE}/api/v1/config`;
+  const token = localStorage.getItem('token');
 
+  const fetchPartners = () => {
+    setLoading(true);
+    fetch(`${API}/fund/partners`, { headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) } })
+      .then(r => r.json())
+      .then(d => { if (d.success) setPartners(d.data || []); })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  };
 
+  useEffect(() => { fetchPartners(); }, []);
+
+  const handleAction = async (e: any) => {
+    e.preventDefault();
+    if (!amount || !manageAction) return;
+    setSubmitting(true);
+    
+    let actionStr = 'credit';
+    if (manageAction.includes('Debit')) actionStr = 'debit';
+    if (manageAction.includes('Lock')) actionStr = 'lock';
+    if (manageAction.includes('Release')) actionStr = 'release';
+    if (manageAction.includes('Maintain')) actionStr = 'maintain';
+
+    try {
+      const res = await fetch(`${API}/fund/transaction`, {
+        method: "POST",
+        headers: { 
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}) 
+        },
+        body: JSON.stringify({
+          userId: selectedPartner.id || selectedPartner._id,
+          walletType: selectedWallet,
+          action: actionStr,
+          amount: Number(amount),
+          remarks: remark || 'Added by Admin'
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message || 'Transaction successful');
+        setManageAction(null);
+        setAmount('');
+        setRemark('');
+        fetchPartners();
+      } else {
+        alert(data.message || 'Transaction failed');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error processing transaction');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const filtered = partners.filter((p) => {
+    const q = searchQuery.toLowerCase();
+    return !q || `${p.firstName} ${p.lastName}`.toLowerCase().includes(q) || (p.userCode || '').toLowerCase().includes(q) || (p.mobile || '').includes(q);
+  });
+
+  return (
+    <>
+      {manageAction && selectedPartner && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+          <div className="bg-background rounded-xl w-full max-w-md shadow-2xl overflow-hidden border border-border">
+            <div className="p-4 border-b border-border flex justify-between items-center bg-muted/30">
+              <h3 className="font-semibold text-lg">{manageAction}</h3>
+              <button onClick={() => setManageAction(null)} className="p-1 hover:bg-muted rounded"><X className="h-5 w-5" /></button>
+            </div>
+            <form onSubmit={handleAction} className="p-5">
+              <div className="mb-4 text-sm bg-indigo-50 border border-indigo-100 p-3 rounded-lg text-indigo-800">
+                <span className="font-semibold">Partner:</span> {selectedPartner.firstName} {selectedPartner.lastName} ({selectedPartner.userCode || '—'})
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold mb-1 text-muted-foreground uppercase">Select Wallet</label>
+                  <select value={selectedWallet} onChange={(e) => setSelectedWallet(e.target.value as 'main' | 'aeps')} className="w-full border border-border rounded-lg px-3 py-2 outline-none focus:border-indigo-500 bg-background">
+                    <option value="main">Mera Digital Pay Wallet</option>
+                    <option value="aeps">AEPS Wallet</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1 text-muted-foreground uppercase">Amount (₹)</label>
+                  <input type="number" required value={amount} onChange={e => setAmount(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 outline-none focus:border-indigo-500 bg-background" placeholder="0.00" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1 text-muted-foreground uppercase">Remark / Note</label>
+                  <input type="text" required value={remark} onChange={e => setRemark(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 outline-none focus:border-indigo-500 bg-background" placeholder="Enter remark..." />
+                </div>
+              </div>
+              <div className="mt-6 flex gap-3">
+                <button disabled={submitting} type="submit" className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-lg font-medium transition-colors disabled:opacity-50">
+                  {submitting ? 'Processing...' : 'Confirm'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      <section className="bg-card rounded-xl border border-border p-4 flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="font-semibold text-base flex items-center gap-2"><Wallet className="h-5 w-5 text-indigo-500" /> Partner Fund Management</h2>
+        <div className="flex gap-2 w-full md:w-auto">
+          <div className="relative flex-1 md:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input type="text" placeholder="Search partner..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full pl-9 pr-4 py-2 bg-muted/50 border border-border rounded-lg text-sm focus:outline-none focus:border-indigo-500 transition-colors" />
+          </div>
+          <button onClick={fetchPartners} className="px-4 py-2 bg-muted rounded-lg text-sm font-medium hover:bg-secondary transition-colors shrink-0">↻ Refresh</button>
+        </div>
+      </section>
+
+      <section className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-muted/50 border-b border-border">
+                {['User Code', 'Name', 'Mobile', 'Role', 'MDP Wallet', 'AEPS Wallet', 'Locked', 'Actions'].map(h => (
+                  <th key={h} className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wider text-muted-foreground whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                <tr><td colSpan={7} className="text-center py-12 text-muted-foreground">Loading partners...</td></tr>
+              ) : filtered.length === 0 ? (
+                <tr><td colSpan={7} className="text-center py-12 text-muted-foreground">No partners found.</td></tr>
+              ) : filtered.map((p, idx) => (
+                <tr key={p._id} className={`border-b border-border hover:bg-muted/30 transition-colors ${idx % 2 === 0 ? 'bg-background' : ''}`}>
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-blue-600">{p.userCode || '—'}</td>
+                  <td className="px-4 py-3.5 font-medium whitespace-nowrap">{p.firstName} {p.lastName}</td>
+                  <td className="px-4 py-3.5 font-mono text-xs">{p.mobile}</td>
+                  <td className="px-4 py-3.5">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">{p.userCategory || '—'}</span>
+                  </td>
+                  <td className="px-4 py-3.5 font-bold text-indigo-600">₹{p.mdpWallet?.balance ?? p.walletBalance ?? '0.00'}</td>
+                  <td className="px-4 py-3.5 font-bold text-emerald-600">₹{p.aepsWallet?.balance ?? p.aepsBalance ?? '0.00'}</td>
+                  <td className="px-4 py-3.5 font-semibold text-rose-500">₹{p.mdpWallet?.locked ?? p.lockedAmount ?? '0.00'}</td>
+                  <td className="px-4 py-3.5">
+                    <div className="flex gap-2 flex-wrap">
+                      <button onClick={() => { setSelectedPartner(p); setManageAction('Credit Wallet'); }} className="px-2 py-1 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded">Credit</button>
+                      <button onClick={() => { setSelectedPartner(p); setManageAction('Debit Wallet'); }} className="px-2 py-1 text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 rounded">Debit</button>
+                      <button onClick={() => { setSelectedPartner(p); setManageAction('Lock Amount'); }} className="px-2 py-1 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 rounded">Lock</button>
+                      <button onClick={() => { setSelectedPartner(p); setManageAction('Release Amount'); }} className="px-2 py-1 text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 rounded">Release</button>
+                      <button onClick={() => { setSelectedPartner(p); setManageAction('Wallet Maintain'); }} className="px-2 py-1 text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 rounded">Maintain</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function FundRequestManagePage({ activePage }: { activePage: string }) {
+  const [requests, setRequests] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const ADMIN_API = `${API_BASE}/api/v1/admin`;
+  const token = localStorage.getItem('token');
+
+  const fetchRequests = () => {
+    setLoading(true);
+    fetch(`${ADMIN_API}/fund-requests`, { headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) } })
+      .then(r => r.json())
+      .then(d => { if (d.success) setRequests(d.data || []); })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => { fetchRequests(); }, []);
+
+  const handleStatusUpdate = async (id: string, action: 'approve' | 'reject') => {
+    try {
+      const res = await fetch(`${ADMIN_API}/fund-requests/${id}/${action}`, {
+        method: 'PUT',
+        headers: { 
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}) 
+        }
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`Request ${action}d successfully`);
+        fetchRequests();
+      } else {
+        alert(data.message || 'Action failed');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error updating status');
+    }
+  };
+
+  const filtered = requests.filter((r) => {
+    const status = (r.status || 'pending').toLowerCase();
+    
+    // Status Filter
+    let matchesStatus = true;
+    if (activePage === 'Pending Fund Request') matchesStatus = status === 'pending';
+    if (activePage === 'Approve Fund Request') matchesStatus = status === 'approved';
+    if (activePage === 'Reject Fund Request') matchesStatus = status === 'rejected';
+    
+    // Partner Type Filter (Mock logic based on typical user structure)
+    let matchesType = true;
+    const cat = (r.user?.userCategory || '').toLowerCase();
+    if (activePage === 'API Partner Fund Request') matchesType = cat.includes('api');
+    if (activePage === 'B2B Partner Fund Request') matchesType = cat.includes('b2b');
+    if (activePage === 'Reseller Partner Fund Request') matchesType = cat.includes('reseller');
+
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = !q || 
+      (r.user?.firstName || '').toLowerCase().includes(q) || 
+      (r.bankRef || r.utr || '').toLowerCase().includes(q) || 
+      (r.user?.mobile || '').includes(q);
+
+    return matchesStatus && matchesType && matchesSearch;
+  });
+
+  const getStatusBadge = (status: string) => {
+    if (status === 'approved' || status === 'success') return <span className="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded">Success</span>;
+    if (status === 'rejected' || status === 'failed') return <span className="px-2 py-1 bg-rose-100 text-rose-700 text-xs font-semibold rounded">Rejected</span>;
+    return <span className="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded">Pending</span>;
+  };
+
+  return (
+    <>
+      <section className="bg-card rounded-xl border border-border p-4 flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="font-semibold text-base flex items-center gap-2"><Banknote className="h-5 w-5 text-indigo-500" /> {activePage}</h2>
+        <div className="flex gap-2 w-full md:w-auto">
+          <div className="relative flex-1 md:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input type="text" placeholder="Search by name, UTR..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full pl-9 pr-4 py-2 bg-muted/50 border border-border rounded-lg text-sm focus:outline-none focus:border-indigo-500 transition-colors" />
+          </div>
+          <button onClick={fetchRequests} className="px-4 py-2 bg-muted rounded-lg text-sm font-medium hover:bg-secondary transition-colors shrink-0">↻ Refresh</button>
+        </div>
+      </section>
+
+      <section className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-muted/50 border-b border-border">
+                {['User Details', 'Status', 'Amount', 'Gateway', 'Method', 'Bank Ref (UTR)', 'Remark', 'Created At', 'Action'].map(h => (
+                  <th key={h} className="text-left px-4 py-3 font-semibold text-[11px] uppercase tracking-wider text-muted-foreground whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                <tr><td colSpan={9} className="text-center py-12 text-muted-foreground">Loading requests...</td></tr>
+              ) : filtered.length === 0 ? (
+                <tr><td colSpan={9} className="text-center py-12 text-muted-foreground">No fund requests found.</td></tr>
+              ) : filtered.map((r, idx) => (
+                <tr key={r._id} className={`border-b border-border hover:bg-muted/30 transition-colors ${idx % 2 === 0 ? 'bg-background' : ''}`}>
+                  <td className="px-4 py-3">
+                    <div className="font-medium text-blue-600 text-xs">{r.user?.firstName} {r.user?.lastName}</div>
+                    <div className="text-xs text-muted-foreground font-mono">{r.user?.mobile}</div>
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">{getStatusBadge(r.status || 'pending')}</td>
+                  <td className="px-4 py-3 font-bold text-emerald-600">₹{r.amount || '0.00'}</td>
+                  <td className="px-4 py-3 text-xs">{r.gateway || r.bankName || 'TechEmber Bank'}</td>
+                  <td className="px-4 py-3 text-xs font-medium">{r.method || r.paymentMode || 'UPI'}</td>
+                  <td className="px-4 py-3 text-xs font-mono text-indigo-600">{r.bankRef || r.utr || '—'}</td>
+                  <td className="px-4 py-3 text-[11px] text-muted-foreground max-w-[150px] truncate" title={r.remark}>{r.remark || 'N/A'}</td>
+                  <td className="px-4 py-3 text-[11px] text-muted-foreground whitespace-nowrap">
+                    {r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : '—'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {(r.status || 'pending') === 'pending' ? (
+                      <div className="flex gap-2">
+                        <button onClick={() => handleStatusUpdate(r._id, 'approve')} className="px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded">Approve</button>
+                        <button onClick={() => handleStatusUpdate(r._id, 'reject')} className="px-2.5 py-1 text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 rounded">Reject</button>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-muted-foreground">Processed</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}

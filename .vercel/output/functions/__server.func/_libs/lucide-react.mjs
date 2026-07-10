@@ -76,17 +76,12 @@ const createLucideIcon = (iconName, iconNode) => {
   return Component;
 };
 const __iconNode$M = [
-  ["path", { d: "M5 12h14", key: "1ays0h" }],
-  ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
-];
-const ArrowRight = createLucideIcon("arrow-right", __iconNode$M);
-const __iconNode$L = [
   ["rect", { width: "20", height: "12", x: "2", y: "6", rx: "2", key: "9lu3g6" }],
   ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }],
   ["path", { d: "M6 12h.01M18 12h.01", key: "113zkx" }]
 ];
-const Banknote = createLucideIcon("banknote", __iconNode$L);
-const __iconNode$K = [
+const Banknote = createLucideIcon("banknote", __iconNode$M);
+const __iconNode$L = [
   ["path", { d: "M10.268 21a2 2 0 0 0 3.464 0", key: "vwvbt9" }],
   [
     "path",
@@ -96,8 +91,8 @@ const __iconNode$K = [
     }
   ]
 ];
-const Bell = createLucideIcon("bell", __iconNode$K);
-const __iconNode$J = [
+const Bell = createLucideIcon("bell", __iconNode$L);
+const __iconNode$K = [
   ["path", { d: "M10 12h4", key: "a56b0p" }],
   ["path", { d: "M10 8h4", key: "1sr2af" }],
   ["path", { d: "M14 21v-3a2 2 0 0 0-4 0v3", key: "1rgiei" }],
@@ -110,78 +105,88 @@ const __iconNode$J = [
   ],
   ["path", { d: "M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16", key: "16ra0t" }]
 ];
-const Building2 = createLucideIcon("building-2", __iconNode$J);
-const __iconNode$I = [
+const Building2 = createLucideIcon("building-2", __iconNode$K);
+const __iconNode$J = [
   ["path", { d: "M8 2v4", key: "1cmpym" }],
   ["path", { d: "M16 2v4", key: "4m81vk" }],
   ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
   ["path", { d: "M3 10h18", key: "8toen8" }]
 ];
-const Calendar = createLucideIcon("calendar", __iconNode$I);
-const __iconNode$H = [
+const Calendar = createLucideIcon("calendar", __iconNode$J);
+const __iconNode$I = [
   ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
   ["path", { d: "M18 17V9", key: "2bz60n" }],
   ["path", { d: "M13 17V5", key: "1frdt8" }],
   ["path", { d: "M8 17v-3", key: "17ska0" }]
 ];
-const ChartColumn = createLucideIcon("chart-column", __iconNode$H);
-const __iconNode$G = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-const ChevronDown = createLucideIcon("chevron-down", __iconNode$G);
-const __iconNode$F = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
-const ChevronLeft = createLucideIcon("chevron-left", __iconNode$F);
-const __iconNode$E = [
+const ChartColumn = createLucideIcon("chart-column", __iconNode$I);
+const __iconNode$H = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+const ChevronDown = createLucideIcon("chevron-down", __iconNode$H);
+const __iconNode$G = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
+const ChevronLeft = createLucideIcon("chevron-left", __iconNode$G);
+const __iconNode$F = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 8v8", key: "napkw2" }],
   ["path", { d: "m8 12 4 4 4-4", key: "k98ssh" }]
 ];
-const CircleArrowDown = createLucideIcon("circle-arrow-down", __iconNode$E);
-const __iconNode$D = [
+const CircleArrowDown = createLucideIcon("circle-arrow-down", __iconNode$F);
+const __iconNode$E = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "m16 12-4-4-4 4", key: "177agl" }],
   ["path", { d: "M12 16V8", key: "1sbj14" }]
 ];
-const CircleArrowUp = createLucideIcon("circle-arrow-up", __iconNode$D);
-const __iconNode$C = [
+const CircleArrowUp = createLucideIcon("circle-arrow-up", __iconNode$E);
+const __iconNode$D = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
 ];
-const CircleCheck = createLucideIcon("circle-check", __iconNode$C);
-const __iconNode$B = [
+const CircleCheck = createLucideIcon("circle-check", __iconNode$D);
+const __iconNode$C = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
   ["path", { d: "m9 9 6 6", key: "z0biqf" }]
 ];
-const CircleX = createLucideIcon("circle-x", __iconNode$B);
-const __iconNode$A = [
+const CircleX = createLucideIcon("circle-x", __iconNode$C);
+const __iconNode$B = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
 ];
-const Clock = createLucideIcon("clock", __iconNode$A);
+const Clock = createLucideIcon("clock", __iconNode$B);
+const __iconNode$A = [
+  ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
+  ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }]
+];
+const CreditCard = createLucideIcon("credit-card", __iconNode$A);
 const __iconNode$z = [
   [
     "path",
     {
-      d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
-      key: "1oefj6"
+      d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+      key: "ct8e1f"
     }
   ],
-  ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
-  ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
+  ["path", { d: "M14.084 14.158a3 3 0 0 1-4.242-4.242", key: "151rxh" }],
+  [
+    "path",
+    {
+      d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+      key: "13bj9a"
+    }
+  ],
+  ["path", { d: "m2 2 20 20", key: "1ooewy" }]
 ];
-const FileCheck = createLucideIcon("file-check", __iconNode$z);
+const EyeOff = createLucideIcon("eye-off", __iconNode$z);
 const __iconNode$y = [
   [
     "path",
     {
-      d: "M16 22h2a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v2.85",
-      key: "ryk6xj"
+      d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+      key: "1nclc0"
     }
   ],
-  ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
-  ["path", { d: "M8 14v2.2l1.6 1", key: "6m4bie" }],
-  ["circle", { cx: "8", cy: "16", r: "6", key: "10v15b" }]
+  ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
 ];
-const FileClock = createLucideIcon("file-clock", __iconNode$y);
+const Eye = createLucideIcon("eye", __iconNode$y);
 const __iconNode$x = [
   [
     "path",
@@ -197,19 +202,6 @@ const __iconNode$x = [
 ];
 const FileText = createLucideIcon("file-text", __iconNode$x);
 const __iconNode$w = [
-  [
-    "path",
-    {
-      d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
-      key: "1oefj6"
-    }
-  ],
-  ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
-  ["path", { d: "m14.5 12.5-5 5", key: "b62r18" }],
-  ["path", { d: "m9.5 12.5 5 5", key: "1rk7el" }]
-];
-const FileX = createLucideIcon("file-x", __iconNode$w);
-const __iconNode$v = [
   ["path", { d: "M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4", key: "1nerag" }],
   ["path", { d: "M14 13.12c0 2.38 0 6.38-1 8.88", key: "o46ks0" }],
   ["path", { d: "M17.29 21.02c.12-.6.43-2.3.5-3.02", key: "ptglia" }],
@@ -220,14 +212,14 @@ const __iconNode$v = [
   ["path", { d: "M8.65 22c.21-.66.45-1.32.57-2", key: "13wd9y" }],
   ["path", { d: "M9 6.8a6 6 0 0 1 9 5.2v2", key: "1fr1j5" }]
 ];
-const FingerprintPattern = createLucideIcon("fingerprint-pattern", __iconNode$v);
-const __iconNode$u = [
+const FingerprintPattern = createLucideIcon("fingerprint-pattern", __iconNode$w);
+const __iconNode$v = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
   ["path", { d: "M2 12h20", key: "9i4pu4" }]
 ];
-const Globe = createLucideIcon("globe", __iconNode$u);
-const __iconNode$t = [
+const Globe = createLucideIcon("globe", __iconNode$v);
+const __iconNode$u = [
   ["path", { d: "m11 17 2 2a1 1 0 1 0 3-3", key: "efffak" }],
   [
     "path",
@@ -240,14 +232,14 @@ const __iconNode$t = [
   ["path", { d: "M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3", key: "1uvwmv" }],
   ["path", { d: "M3 4h8", key: "1ep09j" }]
 ];
-const Handshake = createLucideIcon("handshake", __iconNode$t);
-const __iconNode$s = [
+const Handshake = createLucideIcon("handshake", __iconNode$u);
+const __iconNode$t = [
   ["path", { d: "m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4", key: "g0fldk" }],
   ["path", { d: "m21 2-9.6 9.6", key: "1j0ho8" }],
   ["circle", { cx: "7.5", cy: "15.5", r: "5.5", key: "yqb3hr" }]
 ];
-const Key = createLucideIcon("key", __iconNode$s);
-const __iconNode$r = [
+const Key = createLucideIcon("key", __iconNode$t);
+const __iconNode$s = [
   ["path", { d: "M10 18v-7", key: "wt116b" }],
   [
     "path",
@@ -261,8 +253,8 @@ const __iconNode$r = [
   ["path", { d: "M3 22h18", key: "8prr45" }],
   ["path", { d: "M6 18v-7", key: "1ivflk" }]
 ];
-const Landmark = createLucideIcon("landmark", __iconNode$r);
-const __iconNode$q = [
+const Landmark = createLucideIcon("landmark", __iconNode$s);
+const __iconNode$r = [
   [
     "path",
     {
@@ -285,24 +277,30 @@ const __iconNode$q = [
     }
   ]
 ];
-const Layers = createLucideIcon("layers", __iconNode$q);
-const __iconNode$p = [
+const Layers = createLucideIcon("layers", __iconNode$r);
+const __iconNode$q = [
   ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1", key: "10lvy0" }],
   ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1", key: "16une8" }],
   ["rect", { width: "7", height: "9", x: "14", y: "12", rx: "1", key: "1hutg5" }],
   ["rect", { width: "7", height: "5", x: "3", y: "16", rx: "1", key: "ldoo1y" }]
 ];
-const LayoutDashboard = createLucideIcon("layout-dashboard", __iconNode$p);
-const __iconNode$o = [
+const LayoutDashboard = createLucideIcon("layout-dashboard", __iconNode$q);
+const __iconNode$p = [
   ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
   ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
 ];
-const LockOpen = createLucideIcon("lock-open", __iconNode$o);
-const __iconNode$n = [
+const LockOpen = createLucideIcon("lock-open", __iconNode$p);
+const __iconNode$o = [
   ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
   ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
 ];
-const Lock = createLucideIcon("lock", __iconNode$n);
+const Lock = createLucideIcon("lock", __iconNode$o);
+const __iconNode$n = [
+  ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
+  ["path", { d: "M21 12H9", key: "dn1m92" }],
+  ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
+];
+const LogOut = createLucideIcon("log-out", __iconNode$n);
 const __iconNode$m = [
   ["path", { d: "M4 5h16", key: "1tepv9" }],
   ["path", { d: "M4 12h16", key: "1lakjw" }],
@@ -413,36 +411,24 @@ const __iconNode$a = [
 ];
 const Smartphone = createLucideIcon("smartphone", __iconNode$a);
 const __iconNode$9 = [
-  ["path", { d: "M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5", key: "slp6dd" }],
-  [
-    "path",
-    {
-      d: "M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244",
-      key: "o0xfot"
-    }
-  ],
-  ["path", { d: "M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05", key: "wn3emo" }]
-];
-const Store = createLucideIcon("store", __iconNode$9);
-const __iconNode$8 = [
   ["path", { d: "M10 11v6", key: "nco0om" }],
   ["path", { d: "M14 11v6", key: "outv1u" }],
   ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
   ["path", { d: "M3 6h18", key: "d0wm0j" }],
   ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
 ];
-const Trash2 = createLucideIcon("trash-2", __iconNode$8);
-const __iconNode$7 = [
+const Trash2 = createLucideIcon("trash-2", __iconNode$9);
+const __iconNode$8 = [
   ["path", { d: "M16 7h6v6", key: "box55l" }],
   ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
 ];
-const TrendingUp = createLucideIcon("trending-up", __iconNode$7);
-const __iconNode$6 = [
+const TrendingUp = createLucideIcon("trending-up", __iconNode$8);
+const __iconNode$7 = [
   ["path", { d: "m17 2-5 5-5-5", key: "16satq" }],
   ["rect", { width: "20", height: "15", x: "2", y: "7", rx: "2", key: "1e6viu" }]
 ];
-const Tv = createLucideIcon("tv", __iconNode$6);
-const __iconNode$5 = [
+const Tv = createLucideIcon("tv", __iconNode$7);
+const __iconNode$6 = [
   ["path", { d: "M10 15H6a4 4 0 0 0-4 4v2", key: "1nfge6" }],
   ["path", { d: "m14.305 16.53.923-.382", key: "1itpsq" }],
   ["path", { d: "m15.228 13.852-.923-.383", key: "eplpkm" }],
@@ -455,27 +441,27 @@ const __iconNode$5 = [
   ["circle", { cx: "18", cy: "15", r: "3", key: "gjjjvw" }],
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
 ];
-const UserCog = createLucideIcon("user-cog", __iconNode$5);
-const __iconNode$4 = [
+const UserCog = createLucideIcon("user-cog", __iconNode$6);
+const __iconNode$5 = [
   ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }],
   ["line", { x1: "19", x2: "19", y1: "8", y2: "14", key: "1bvyxn" }],
   ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
 ];
-const UserPlus = createLucideIcon("user-plus", __iconNode$4);
-const __iconNode$3 = [
+const UserPlus = createLucideIcon("user-plus", __iconNode$5);
+const __iconNode$4 = [
   ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
   ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
 ];
-const User = createLucideIcon("user", __iconNode$3);
-const __iconNode$2 = [
+const User = createLucideIcon("user", __iconNode$4);
+const __iconNode$3 = [
   ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
   ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744", key: "16gr8j" }],
   ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87", key: "kshegd" }],
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
 ];
-const Users = createLucideIcon("users", __iconNode$2);
-const __iconNode$1 = [
+const Users = createLucideIcon("users", __iconNode$3);
+const __iconNode$2 = [
   [
     "path",
     {
@@ -485,60 +471,70 @@ const __iconNode$1 = [
   ],
   ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
 ];
-const Wallet = createLucideIcon("wallet", __iconNode$1);
-const __iconNode = [
+const Wallet = createLucideIcon("wallet", __iconNode$2);
+const __iconNode$1 = [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ];
-const X = createLucideIcon("x", __iconNode);
+const X = createLucideIcon("x", __iconNode$1);
+const __iconNode = [
+  [
+    "path",
+    {
+      d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
+      key: "1xq2db"
+    }
+  ]
+];
+const Zap = createLucideIcon("zap", __iconNode);
 export {
-  Tv as A,
+  FingerprintPattern as A,
   Banknote as B,
-  ChevronDown as C,
-  FingerprintPattern as D,
-  Plane as E,
+  Clock as C,
+  Smartphone as D,
+  EyeOff as E,
   FileText as F,
   Globe as G,
   Handshake as H,
-  Store as I,
-  Landmark as J,
+  CreditCard as I,
+  Plane as J,
   Key as K,
-  LayoutDashboard as L,
+  Layers as L,
   Menu as M,
-  ArrowRight as N,
-  RefreshCcw as O,
+  Tv as N,
+  Calendar as O,
   Plus as P,
-  Calendar as Q,
   Receipt as R,
-  Settings as S,
+  Search as S,
   Trash2 as T,
-  User as U,
+  UserPlus as U,
   Wallet as W,
   X,
-  Users as a,
-  Send as b,
-  Building2 as c,
-  UserCog as d,
-  ChevronLeft as e,
-  Search as f,
-  Bell as g,
-  Layers as h,
-  ShieldCheck as i,
-  ChartColumn as j,
-  Percent as k,
-  MessageSquare as l,
-  CircleCheck as m,
-  TrendingUp as n,
-  CircleX as o,
-  FileClock as p,
-  FileCheck as q,
-  FileX as r,
+  Zap as Z,
+  Eye as a,
+  CircleCheck as b,
+  CircleX as c,
+  Users as d,
+  User as e,
+  LayoutDashboard as f,
+  Settings as g,
+  Send as h,
+  Building2 as i,
+  UserCog as j,
+  ChevronDown as k,
+  ChevronLeft as l,
+  Bell as m,
+  ShieldCheck as n,
+  ChartColumn as o,
+  Percent as p,
+  MessageSquare as q,
+  TrendingUp as r,
   Lock as s,
   LockOpen as t,
   CircleArrowDown as u,
   CircleArrowUp as v,
   Package as w,
-  Clock as x,
-  UserPlus as y,
-  Smartphone as z
+  RefreshCcw as x,
+  Landmark as y,
+  LogOut as z
 };

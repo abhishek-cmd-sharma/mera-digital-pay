@@ -1,4 +1,0 @@
-const tsrStartManifest = () => ({ routes: { __root__: { filePath: "D:/meradigitalapp/apipanel/src/routes/__root.tsx", children: ["/", "/login", "/panel"], preloads: ["/assets/index-DGrQbJZv.js"], scripts: [{ attrs: { type: "module", async: true, src: "/assets/index-DGrQbJZv.js" } }] }, "/": { filePath: "D:/meradigitalapp/apipanel/src/routes/index.tsx", children: void 0, preloads: ["/assets/index-DP7tfZXF.js", "/assets/AdvancedTransactionTable-DeaT6gPa.js"] }, "/login": { filePath: "D:/meradigitalapp/apipanel/src/routes/login.tsx", children: void 0, preloads: ["/assets/login-CbOXVHs5.js"] }, "/panel": { filePath: "D:/meradigitalapp/apipanel/src/routes/panel.tsx", children: void 0, preloads: ["/assets/panel-BpfBgNM1.js", "/assets/AdvancedTransactionTable-DeaT6gPa.js"] } } });
-export {
-  tsrStartManifest
-};

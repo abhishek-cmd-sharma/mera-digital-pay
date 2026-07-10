@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import API_BASE from "../config";
 
 export const Route = createFileRoute('/login')({
   component: Login,
@@ -18,7 +19,7 @@ function Login() {
 
   const handleStep2Bypass = async (bypassEmail: string, bypassPassword: string) => {
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/auth/login-step2', {
+      const res = await fetch(`${API_BASE}/api/v1/auth/login-step2`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: bypassEmail, password: bypassPassword, otp: '123456', userType: 'admin' })
@@ -44,7 +45,7 @@ function Login() {
     setError('')
     setSuccess('')
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/auth/login-step1', {
+      const res = await fetch(`${API_BASE}/api/v1/auth/login-step1`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, userType: 'admin' })
@@ -69,7 +70,7 @@ function Login() {
     setError('')
     setSuccess('')
     try {
-      const res = await fetch('https://api.meradigitalpay.com/api/v1/auth/login-step2', {
+      const res = await fetch(`${API_BASE}/api/v1/auth/login-step2`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, otp, userType: 'admin' })

@@ -13902,5 +13902,6 @@ export {
   YAxis as Y,
   Bar as a,
   Pie as b,
-  Cell as c
+  Cell as c,
+  LabelList as d
 };

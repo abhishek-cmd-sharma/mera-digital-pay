@@ -1,6 +1,8 @@
 import { AdvancedTransactionTable, ModernStatusBadge } from "../components/AdvancedTransactionTable";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import { PartnerListPage, AddPartnerPage, AdhikariPage, KYCPage, PartnerManagementPage, FundRequestManagePage } from "./panel";
+import API_BASE from "../config";
 import {
   LayoutDashboard, Smartphone, Tv, Fingerprint, Receipt, Banknote, Plane,
   Store, Landmark, UserPlus, Wallet, TrendingUp, ChevronLeft,
@@ -89,7 +91,7 @@ const sidebarGroups = [
   {
     label: "Fund Manage Section",
     icon: Wallet,
-    items: ["Partner Amount Lock", "Partner Amount Release", "Partner Amount Wallet Maintain", "All Partner Wallet Credit", "All Partner Wallet Debit"],
+    items: ["Partner Management"],
   },
   {
     label: "Fund Request Manage Section",
@@ -563,7 +565,7 @@ function Dashboard() {
           </footer>
             </>
           ) : (
-            <ServicePageRenderer serviceName={active} />
+            <ServicePageRenderer serviceName={active} setActivePage={setActive} />
           )}
 
         </div>
@@ -684,7 +686,7 @@ function DateInput() {
   );
 }
 
-function ServicePageRenderer({ serviceName }: { serviceName: string }) {
+function ServicePageRenderer({ serviceName, setActivePage }: { serviceName: string, setActivePage?: (p: string) => void }) {
   const isMobileRecharge = ["Mobile Recharge", "Airtel", "Vi", "Jio", "BSNL"].includes(serviceName);
   const isDTH = ["DTH Recharge", "Airtel DTH", "Dish TV DTH", "Sun Direct DTH", "Tata Play DTH", "Videocon DTH"].includes(serviceName);
   const isAEPS = ["AEPS Withdrawal", "Balance Enquiry", "Mini Statement", "Cash Deposit", "Aadhar Pay", "M ATM"].includes(serviceName);
@@ -694,6 +696,18 @@ function ServicePageRenderer({ serviceName }: { serviceName: string }) {
   
   
     if (serviceName === "API Docs") return <ApiDocsPage />;
+    if (serviceName === "Add Partner") return <AddPartnerPage />;
+    if (serviceName === "All Adhikari") return <AdhikariPage />;
+    if (serviceName === "Partner Management") return <PartnerManagementPage />;
+    if (["Pending AEPS KYC", "Approve AEPS KYC", "Reject AEPS KYC", "AEPS KYC Delete"].includes(serviceName)) {
+      return <KYCPage activePage={serviceName} />;
+    }
+    if (["All Partner", "API Partner", "B2B Partner", "Reseller Partner", "BL Partner"].includes(serviceName)) {
+      return <PartnerListPage activePage={serviceName} searchQuery={""} setActivePage={setActivePage} />;
+    }
+    if (["All Partner Fund Request", "API Partner Fund Request", "B2B Partner Fund Request", "Reseller Partner Fund Request", "Approve Fund Request", "Pending Fund Request", "Reject Fund Request"].includes(serviceName)) {
+      return <FundRequestManagePage activePage={serviceName} />;
+    }
     if (isMobileRecharge) return <MobileRechargeApiPage serviceName={serviceName} />;
   if (isDTH) return <DTHApiPage serviceName={serviceName} />;
   if (isAEPS) return <AEPSApiPage serviceName={serviceName} />;
@@ -720,7 +734,7 @@ function MobileRechargeApiPage({ serviceName }: { serviceName: string }) {
     const fetchTransactions = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/api/v1/admin/transactions", {
+        const res = await fetch(`${API_BASE}/api/v1/admin/transactions`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await res.json();
@@ -1175,28 +1189,28 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Cash Withdrawal",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/cash-withdrawal",
+        path: `${API_BASE}/api/v1/aeps/cash-withdrawal`,
         desc: "Perform a cash withdrawal using Aadhaar number and biometric data.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "transactionAmount": "500",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Balance Enquiry",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/balance-enquiry",
+        path: `${API_BASE}/api/v1/aeps/balance-enquiry`,
         desc: "Check the account balance linked to an Aadhaar number.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Mini Statement",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/mini-statement",
+        path: `${API_BASE}/api/v1/aeps/mini-statement`,
         desc: "Fetch the last 10 transactions of an Aadhaar linked bank account.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       },
       {
         method: "POST",
         name: "Aadhaar Pay",
-        path: "https://api.meradigitalpay.com/api/v1/aeps/aadhaar-pay",
+        path: `${API_BASE}/api/v1/aeps/aadhaar-pay`,
         desc: "Withdraw cash securely using Aadhaar Pay beyond normal AEPS limits.",
         body: `{\n  "nationalBankIdentificationNumber": "607152",\n  "aadhaarNumber": "123456789012",\n  "transactionAmount": "5000",\n  "mobileNumber": "9876543210",\n  "biometricData": "<BASE64_XML_PID_DATA>"\n}`
       }
@@ -1205,14 +1219,14 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Fetch Bill",
-        path: "https://api.meradigitalpay.com/api/v1/bbps/viewbill",
+        path: `${API_BASE}/api/v1/bbps/viewbill`,
         desc: "Fetch the current outstanding bill amount for a customer.",
         body: `{\n  "billerId": "MSEB00000MAH",\n  "customerParams": [\n    { "name": "Consumer Number", "value": "123456789" }\n  ]\n}`
       },
       {
         method: "POST",
         name: "Pay Bill",
-        path: "https://api.meradigitalpay.com/api/v1/bbps/paybill",
+        path: `${API_BASE}/api/v1/bbps/paybill`,
         desc: "Pay a utility bill (Electricity, Water, DTH, etc.) through the Bharat Bill Payment System.",
         body: `{\n  "billerId": "MSEB00000MAH",\n  "customerParams": [\n    { "name": "Consumer Number", "value": "123456789" }\n  ],\n  "amount": "1500"\n}`
       }
@@ -1221,21 +1235,21 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Remitter Login / Details",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/login-remitter",
+        path: `${API_BASE}/api/v1/dmt/login-remitter`,
         desc: "Login a remitter or check if the sender exists by their mobile number.",
         body: `{\n  "remitterMobile": "9876543210"\n}`
       },
       {
         method: "POST",
         name: "Add Beneficiary",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/add-bene",
+        path: `${API_BASE}/api/v1/dmt/add-bene`,
         desc: "Register a new beneficiary account to the sender's mobile number.",
         body: `{\n  "remitterMobile": "9876543210",\n  "beneficiaryName": "Jane Doe",\n  "accountNumber": "98765432100",\n  "ifsc": "HDFC0001234"\n}`
       },
       {
         method: "POST",
         name: "Do Transaction",
-        path: "https://api.meradigitalpay.com/api/v1/dmt/do-transaction",
+        path: `${API_BASE}/api/v1/dmt/do-transaction`,
         desc: "Initiate a Domestic Money Transfer to a beneficiary bank account.",
         body: `{\n  "remitterMobile": "9876543210",\n  "beneficiaryId": "BEN123456",\n  "amount": "2000",\n  "channel": "IMPS"\n}`
       }
@@ -1250,14 +1264,14 @@ function ApiDocsPage() {
 
 
         name: "Fetch Plans",
-        path: "https://api.meradigitalpay.com/api/v1/recharge/plans",
+        path: `${API_BASE}/api/v1/recharge/plans`,
         desc: "Fetch available prepaid recharge plans for an operator and circle.",
         body: `{\n  "operatorCode": "AT",\n  "circleCode": "1"\n}`
       },
       {
         method: "POST",
         name: "Process Recharge",
-        path: "https://api.meradigitalpay.com/api/v1/recharge/process",
+        path: `${API_BASE}/api/v1/recharge/process`,
         desc: "Perform a mobile or DTH recharge.",
         body: `{\n  "mobileNumber": "9876543210",\n  "operatorCode": "AT",\n  "amount": "299",\n  "referenceId": "UNIQUE_REQ_123"\n}`
       }
@@ -1266,14 +1280,14 @@ function ApiDocsPage() {
       {
         method: "POST",
         name: "Create Partner",
-        path: "https://api.meradigitalpay.com/api/v1/admin/partners",
+        path: `${API_BASE}/api/v1/admin/partners`,
         desc: "Creates a new partner and assigns a package.",
         body: `{\n  "firstName": "John",\n  "lastName": "Doe",\n  "mobile": "9876543210",\n  "email": "john@example.com",\n  "packageId": "60d5ecb7...",\n  "userCategory": "Api partner"\n}`
       },
       {
         method: "GET",
         name: "Fetch Packages",
-        path: "https://api.meradigitalpay.com/api/v1/packages",
+        path: `${API_BASE}/api/v1/packages`,
         desc: "Retrieves the list of all available service packages.",
         body: null
       }

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mera Digital Pay - Operations & Reports Panel</title>
+  <meta name="description" content="Operations, Banking, Billing & Reports Management Panel">
+  <link rel="stylesheet" href="panel2-styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      
+      <div class="sidebar-brand">
+        <div class="brand-logo-container">
+          <span class="brand-logo-icon">M</span>
+        </div>
+        <div class="brand-text-container">
+          <span class="brand-main">MERA DIGITAL</span>
+          <span class="brand-sub">OPERATIONS</span>
+        </div>
+      </div>
+      
+      <div class="user-profile">
+        <div class="user-avatar">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Hello Admin</span>
+          <span class="user-role">Operations Manager</span>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        
+        <!-- Dashboard -->
+        <li class="menu-item active" data-view="ops-dashboard-view">
+          <a href="#" class="menu-link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="menu-label">Dashboard</span>
+          </a>
+        </li>
+
+        <!-- Payout Request Section -->
+        <li class="menu-group-header" data-group="payout">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <span class="menu-label">Payout Request</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list open">
+          <li class="menu-item submenu-item" data-view="payout-all-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Payout Request All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="payout-api-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Payout API Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="payout-b2b-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Payout B2B Partner</span></a>
+          </li>
+        </ul>
+
+        <!-- BBPS Request Section -->
+        <li class="menu-group-header collapsed" data-group="bbps">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="menu-label">BBPS Request</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="bbps-all-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">BBPS Request All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="bbps-api-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">BBPS API Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="bbps-reseller-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">BBPS Reseller Partner</span></a>
+          </li>
+        </ul>
+
+        <!-- Banking Section -->
+        <li class="menu-group-header collapsed" data-group="banking">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+            <span class="menu-label">Banking Section</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="bank-account-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Bank Account Opening</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="credit-card-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Credit Card All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="personal-loan-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Personal Loan All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="business-loan-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Business Loan All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="bank-bc-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Bank BC All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="seller-reg-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Seller Registration All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="matm-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">M ATM Request All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="banking-link-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Banking Link Update</span></a>
+          </li>
+        </ul>
+
+        <!-- Billing Section -->
+        <li class="menu-group-header collapsed" data-group="billing">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span class="menu-label">Billing Section</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="recharge-billing-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Recharge Billing</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="tds-billing-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">TDS Billing</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="gst-billing-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">GST Billing</span></a>
+          </li>
+        </ul>
+
+        <!-- Settings & Reports Section -->
+        <li class="menu-group-header collapsed" data-group="settings">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="menu-label">Settings & Reports</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="transaction-history-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Transaction History</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="commission-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Commission</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="website-setting-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Website Setting</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="complain-all-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Complain All</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="commission-set-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Commission Set</span></a>
+          </li>
+        </ul>
+
+        <!-- Manage Staff -->
+        <li class="menu-item" data-view="manage-staff-view">
+          <a href="#" class="menu-link">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="menu-label">Manage Staff</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <a href="panel1-admin.html" class="panel-switch-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 3L21 7L17 11M21 7H3M7 21L3 17L7 13M3 17H21"/></svg>
+          <span>← Admin Panel</span>
+        </a>
+        <div class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+          <svg viewBox="0 0 24 24" class="collapse-chevron"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="collapse-text">Collapse</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <main class="main-wrapper">
+      
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="globalSearch" placeholder="Search payouts, banking, billing...">
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="wallet-badge">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <div class="wallet-details">
+              <span class="wallet-label">Company Wallet</span>
+              <span class="wallet-amount">₹12,84,500.00</span>
+            </div>
+          </div>
+          <div class="badge-outline" id="notifyTrigger" title="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot"></span>
+          </div>
+          <div class="user-badge" title="Admin Profile">
+            <span class="user-badge-text">A</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- ================= OPS DASHBOARD ================= -->
+        <div id="ops-dashboard-view" class="tab-view active">
+          <div class="view-header">
+            <h1 class="view-title">Operations Dashboard</h1>
+            <p class="view-subtitle">Payout, BBPS, Banking & Billing Overview · Mera Digital Pay</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stats-card accent-green">
+              <div class="stats-info">
+                <span class="stats-name">Today Payouts</span>
+                <span class="stats-val">₹12,45,000</span>
+                <span class="stats-sub">342 transactions</span>
+              </div>
+              <div class="stats-icon-box success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+            <div class="stats-card accent-blue">
+              <div class="stats-info">
+                <span class="stats-name">BBPS Transactions</span>
+                <span class="stats-val">1,856</span>
+                <span class="stats-sub">₹8,32,000 volume</span>
+              </div>
+              <div class="stats-icon-box primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+            </div>
+            <div class="stats-card accent-purple">
+              <div class="stats-info">
+                <span class="stats-name">Banking Requests</span>
+                <span class="stats-val">234</span>
+                <span class="stats-sub">45 pending</span>
+              </div>
+              <div class="stats-icon-box purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/></svg>
+              </div>
+            </div>
+            <div class="stats-card accent-orange">
+              <div class="stats-info">
+                <span class="stats-name">Monthly Billing</span>
+                <span class="stats-val">₹3,56,000</span>
+                <span class="stats-sub">GST: ₹64,080</span>
+              </div>
+              <div class="stats-icon-box warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Cards Row -->
+          <div class="mini-stats-row">
+            <div class="mini-stat-card">
+              <div class="mini-stat-icon bg-gradient-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              <div class="mini-stat-info"><span class="mini-stat-val">567</span><span class="mini-stat-label">Credit Cards</span></div>
+            </div>
+            <div class="mini-stat-card">
+              <div class="mini-stat-icon bg-gradient-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="mini-stat-info"><span class="mini-stat-val">234</span><span class="mini-stat-label">Personal Loans</span></div>
+            </div>
+            <div class="mini-stat-card">
+              <div class="mini-stat-icon bg-gradient-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div class="mini-stat-info"><span class="mini-stat-val">1,023</span><span class="mini-stat-label">Accounts Opened</span></div>
+            </div>
+            <div class="mini-stat-card">
+              <div class="mini-stat-icon bg-gradient-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div class="mini-stat-info"><span class="mini-stat-val">18</span><span class="mini-stat-label">Staff Members</span></div>
+            </div>
+            <div class="mini-stat-card">
+              <div class="mini-stat-icon bg-gradient-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="mini-stat-info"><span class="mini-stat-val">12</span><span class="mini-stat-label">Open Complaints</span></div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="section-card chart-card">
+              <div class="section-header"><h2 class="section-title">Payout Trends (Last 7 Days)</h2></div>
+              <div class="chart-wrapper"><canvas id="payoutChart"></canvas></div>
+            </div>
+            <div class="section-card chart-card">
+              <div class="section-header"><h2 class="section-title">Revenue Breakdown</h2></div>
+              <div class="chart-wrapper"><canvas id="revenueChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Recent Payout Table -->
+          <div class="section-card">
+            <div class="section-header">
+              <h2 class="section-title">Recent Payout Requests</h2>
+              <select class="filter-select" id="opsDashFilter">
+                <option value="all">All Status</option>
+                <option value="success">Success</option>
+                <option value="pending">Pending</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Type</th><th>Amount</th><th>Mode</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PO-5001</span></td><td>Rajesh Kumar</td><td><span class="type-badge api">API</span></td><td class="amount">₹45,000</td><td>NEFT</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5002</span></td><td>Sunil Sharma</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹25,000</td><td>IMPS</td><td>17 Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5003</span></td><td>Priya Singh</td><td><span class="type-badge api">API</span></td><td class="amount">₹1,00,000</td><td>RTGS</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5004</span></td><td>Deepak Yadav</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹18,500</td><td>NEFT</td><td>16 Jun 2026</td><td><span class="status-badge failed">Failed</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5005</span></td><td>Amit Verma</td><td><span class="type-badge api">API</span></td><td class="amount">₹62,000</td><td>IMPS</td><td>16 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PAYOUT VIEWS ================= -->
+        <div id="payout-all-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Payout Request All</h1><p class="view-subtitle">Complete payout request history</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group">
+                <input type="text" class="table-search" placeholder="Search payouts...">
+                <select class="filter-select"><option value="all">All</option><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select>
+              </div>
+              <button class="primary-btn">Export Report</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Type</th><th>Beneficiary</th><th>Account No</th><th>IFSC</th><th>Amount</th><th>Mode</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PO-5001</span></td><td>Rajesh Kumar</td><td><span class="type-badge api">API</span></td><td>Vikram Singh</td><td>XXXX1234</td><td>SBIN0001234</td><td class="amount">₹45,000</td><td>NEFT</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5002</span></td><td>Sunil Sharma</td><td><span class="type-badge b2b">B2B</span></td><td>Mohan Lal</td><td>XXXX5678</td><td>HDFC0002345</td><td class="amount">₹25,000</td><td>IMPS</td><td>17 Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5003</span></td><td>Priya Singh</td><td><span class="type-badge api">API</span></td><td>Anita Devi</td><td>XXXX9012</td><td>ICIC0003456</td><td class="amount">₹1,00,000</td><td>RTGS</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5004</span></td><td>Deepak Yadav</td><td><span class="type-badge b2b">B2B</span></td><td>Ravi Shankar</td><td>XXXX3456</td><td>BARB0004567</td><td class="amount">₹18,500</td><td>NEFT</td><td>16 Jun 2026</td><td><span class="status-badge failed">Failed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span class="table-info">Showing 1-4 of 342 records</span>
+              <div class="pagination">
+                <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><span class="page-dots">...</span><button class="page-btn">69</button><button class="page-btn">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="payout-api-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Payout - API Partner</h1><p class="view-subtitle">Payouts initiated by API partners</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search API payouts..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Beneficiary</th><th>Amount</th><th>Mode</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PO-5001</span></td><td>Rajesh Kumar</td><td>Vikram Singh</td><td class="amount">₹45,000</td><td>NEFT</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5003</span></td><td>Priya Singh</td><td>Anita Devi</td><td class="amount">₹1,00,000</td><td>RTGS</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="payout-b2b-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Payout - B2B Partner</h1><p class="view-subtitle">Payouts initiated by B2B partners</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search B2B payouts..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Beneficiary</th><th>Amount</th><th>Mode</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PO-5002</span></td><td>Sunil Sharma</td><td>Mohan Lal</td><td class="amount">₹25,000</td><td>IMPS</td><td>17 Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                  <tr><td><span class="id-badge">#PO-5004</span></td><td>Deepak Yadav</td><td>Ravi Shankar</td><td class="amount">₹18,500</td><td>NEFT</td><td>16 Jun 2026</td><td><span class="status-badge failed">Failed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= BBPS VIEWS ================= -->
+        <div id="bbps-all-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">BBPS Request All</h1><p class="view-subtitle">All Bharat Bill Payment System transactions</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group"><input type="text" class="table-search" placeholder="Search BBPS..."><select class="filter-select"><option value="all">All</option><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select></div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Bill ID</th><th>Partner</th><th>Biller Name</th><th>Category</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BBPS-001</span></td><td>Rajesh Kumar</td><td>BSES Rajdhani</td><td>Electricity</td><td class="amount">₹3,450</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#BBPS-002</span></td><td>Amit Verma</td><td>Indraprastha Gas</td><td>Gas</td><td class="amount">₹1,200</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#BBPS-003</span></td><td>Sunil Sharma</td><td>Tata AIA Life</td><td>Insurance</td><td class="amount">₹12,500</td><td>16 Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                  <tr><td><span class="id-badge">#BBPS-004</span></td><td>Priya Singh</td><td>Delhi Jal Board</td><td>Water</td><td class="amount">₹850</td><td>16 Jun 2026</td><td><span class="status-badge failed">Failed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="bbps-api-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">BBPS - API Partner Request</h1><p class="view-subtitle">BBPS requests via API partners</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Bill ID</th><th>Partner</th><th>Biller</th><th>Category</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BBPS-001</span></td><td>Rajesh Kumar</td><td>BSES Rajdhani</td><td>Electricity</td><td class="amount">₹3,450</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#BBPS-004</span></td><td>Priya Singh</td><td>Delhi Jal Board</td><td>Water</td><td class="amount">₹850</td><td>16 Jun 2026</td><td><span class="status-badge failed">Failed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="bbps-reseller-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">BBPS - Reseller Partner Request</h1><p class="view-subtitle">BBPS requests via reseller partners</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Bill ID</th><th>Partner</th><th>Biller</th><th>Category</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BBPS-002</span></td><td>Amit Verma</td><td>Indraprastha Gas</td><td>Gas</td><td class="amount">₹1,200</td><td>17 Jun 2026</td><td><span class="status-badge success">Success</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= BANKING VIEWS ================= -->
+        <div id="bank-account-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Bank Account Opening - All</h1><p class="view-subtitle">Track all bank account opening requests</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search accounts..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Req ID</th><th>Customer Name</th><th>Bank</th><th>Type</th><th>Applied</th><th>Partner</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BA-001</span></td><td>Rohit Mehra</td><td>Kotak Mahindra</td><td>Savings</td><td>17 Jun 2026</td><td>Rajesh Kumar</td><td><span class="status-badge success">Opened</span></td></tr>
+                  <tr><td><span class="id-badge">#BA-002</span></td><td>Sneha Gupta</td><td>IDFC First</td><td>Savings</td><td>16 Jun 2026</td><td>Sunil Sharma</td><td><span class="status-badge pending">Processing</span></td></tr>
+                  <tr><td><span class="id-badge">#BA-003</span></td><td>Vikram Patel</td><td>Airtel Payments</td><td>Digital</td><td>15 Jun 2026</td><td>Amit Verma</td><td><span class="status-badge success">Opened</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="credit-card-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Credit Card - All</h1><p class="view-subtitle">All credit card applications and status</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search credit cards..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>App ID</th><th>Customer</th><th>Bank</th><th>Card Type</th><th>Applied</th><th>Partner</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#CC-001</span></td><td>Ankit Sharma</td><td>HDFC Bank</td><td>Platinum</td><td>17 Jun 2026</td><td>Rajesh Kumar</td><td><span class="status-badge success">Approved</span></td></tr>
+                  <tr><td><span class="id-badge">#CC-002</span></td><td>Pooja Rani</td><td>ICICI Bank</td><td>Gold</td><td>16 Jun 2026</td><td>Sunil Sharma</td><td><span class="status-badge pending">Under Review</span></td></tr>
+                  <tr><td><span class="id-badge">#CC-003</span></td><td>Manoj Kumar</td><td>SBI</td><td>Classic</td><td>15 Jun 2026</td><td>Amit Verma</td><td><span class="status-badge rejected">Rejected</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="personal-loan-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Personal Loan - All</h1><p class="view-subtitle">All personal loan applications</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Tenure</th><th>Rate</th><th>Partner</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PL-001</span></td><td>Rahul Gupta</td><td class="amount">₹5,00,000</td><td>36 months</td><td>10.5%</td><td>Rajesh Kumar</td><td><span class="status-badge success">Disbursed</span></td></tr>
+                  <tr><td><span class="id-badge">#PL-002</span></td><td>Neha Singh</td><td class="amount">₹2,50,000</td><td>24 months</td><td>11.0%</td><td>Sunil Sharma</td><td><span class="status-badge pending">Processing</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="business-loan-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Business Loan - All</h1><p class="view-subtitle">All business loan applications</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Loan ID</th><th>Business Name</th><th>Amount</th><th>Tenure</th><th>Rate</th><th>Partner</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BL-001</span></td><td>Sharma Traders</td><td class="amount">₹15,00,000</td><td>48 months</td><td>12.5%</td><td>Deepak Yadav</td><td><span class="status-badge success">Approved</span></td></tr>
+                  <tr><td><span class="id-badge">#BL-002</span></td><td>Quick Services</td><td class="amount">₹8,00,000</td><td>36 months</td><td>13.0%</td><td>Rajesh Kumar</td><td><span class="status-badge pending">Under Review</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="bank-bc-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Bank BC - All</h1><p class="view-subtitle">All Bank Business Correspondent registrations</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>BC ID</th><th>Agent Name</th><th>Bank</th><th>Location</th><th>Registered</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BC-001</span></td><td>Ramesh Tiwari</td><td>Kotak Mahindra</td><td>Delhi</td><td>10 Jun 2026</td><td><span class="status-badge success">Active</span></td></tr>
+                  <tr><td><span class="id-badge">#BC-002</span></td><td>Suresh Pandey</td><td>HDFC Bank</td><td>Lucknow</td><td>12 Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="seller-reg-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Seller Registration - All</h1><p class="view-subtitle">All seller and marketplace registrations</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Reg ID</th><th>Seller Name</th><th>Platform</th><th>Category</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#SR-001</span></td><td>Raj Electronics</td><td>Amazon</td><td>Electronics</td><td>15 Jun 2026</td><td><span class="status-badge success">Active</span></td></tr>
+                  <tr><td><span class="id-badge">#SR-002</span></td><td>Fashion Hub</td><td>Flipkart</td><td>Fashion</td><td>14 Jun 2026</td><td><span class="status-badge pending">Verification</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="matm-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">M ATM Request - All</h1><p class="view-subtitle">All Micro ATM device and service requests</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Req ID</th><th>Partner</th><th>Device Model</th><th>Requested</th><th>Delivery</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#MATM-001</span></td><td>Ramesh Tiwari</td><td>PAX D180</td><td>10 Jun 2026</td><td>Delhi NCR</td><td><span class="status-badge success">Delivered</span></td></tr>
+                  <tr><td><span class="id-badge">#MATM-002</span></td><td>Suresh Pandey</td><td>Morpho E3</td><td>14 Jun 2026</td><td>Lucknow</td><td><span class="status-badge pending">Shipping</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="banking-link-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Banking Link Update</h1><p class="view-subtitle">Update banking integration links and API endpoints</p></div>
+          <div class="section-card">
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Account Opening Link</label><input type="url" class="form-input" placeholder="https://..." value="https://kotak.example.com/open"></div>
+                <div class="form-group"><label class="form-label">Credit Card Apply Link</label><input type="url" class="form-input" placeholder="https://..." value="https://hdfc.example.com/cc/apply"></div>
+                <div class="form-group"><label class="form-label">Personal Loan Link</label><input type="url" class="form-input" placeholder="https://..." value="https://flexiloans.example.com/apply"></div>
+                <div class="form-group"><label class="form-label">Business Loan Link</label><input type="url" class="form-input" placeholder="https://..." value="https://lendingkart.example.com/apply"></div>
+                <div class="form-group"><label class="form-label">BC Registration Link</label><input type="url" class="form-input" placeholder="https://..."></div>
+                <div class="form-group"><label class="form-label">Seller Registration Link</label><input type="url" class="form-input" placeholder="https://..."></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn">Update Links</button><button type="reset" class="secondary-btn">Reset</button></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= BILLING VIEWS ================= -->
+        <div id="recharge-billing-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Recharge Billing</h1><p class="view-subtitle">Monthly recharge billing details</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group">
+                <input type="text" class="table-search" placeholder="Search billing...">
+                <input type="month" class="form-input" style="padding:7px 12px; font-size:0.8rem;">
+              </div>
+              <button class="primary-btn">Generate Invoice</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Invoice</th><th>Partner</th><th>Total Recharges</th><th>Volume</th><th>Commission</th><th>Net Bill</th><th>Period</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#INV-R001</span></td><td>Rajesh Kumar</td><td>4,520</td><td class="amount">₹12,50,000</td><td class="amount">₹31,250</td><td class="amount">₹12,18,750</td><td>Jun 2026</td><td><span class="status-badge success">Paid</span></td></tr>
+                  <tr><td><span class="id-badge">#INV-R002</span></td><td>Sunil Sharma</td><td>2,340</td><td class="amount">₹6,80,000</td><td class="amount">₹17,000</td><td class="amount">₹6,63,000</td><td>Jun 2026</td><td><span class="status-badge pending">Due</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="tds-billing-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">TDS Billing</h1><p class="view-subtitle">Tax Deducted at Source billing records</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search TDS..."><button class="primary-btn">Download TDS Report</button></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>TDS ID</th><th>Partner</th><th>PAN</th><th>Gross Amount</th><th>TDS %</th><th>TDS Amount</th><th>Quarter</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#TDS-001</span></td><td>Rajesh Kumar</td><td>ABCDE1234F</td><td class="amount">₹5,00,000</td><td>5%</td><td class="amount">₹25,000</td><td>Q1 2026-27</td><td><span class="status-badge success">Filed</span></td></tr>
+                  <tr><td><span class="id-badge">#TDS-002</span></td><td>Sunil Sharma</td><td>FGHIJ5678K</td><td class="amount">₹3,20,000</td><td>5%</td><td class="amount">₹16,000</td><td>Q1 2026-27</td><td><span class="status-badge pending">Pending</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="gst-billing-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">GST Billing</h1><p class="view-subtitle">Goods & Services Tax billing management</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search GST..."><button class="primary-btn">Download GSTR Report</button></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>GST Invoice</th><th>Partner</th><th>GSTIN</th><th>Taxable Amount</th><th>CGST</th><th>SGST</th><th>Total</th><th>Period</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#GST-001</span></td><td>Rajesh Kumar</td><td>07ABCDE1234F1Z5</td><td class="amount">₹1,00,000</td><td class="amount">₹9,000</td><td class="amount">₹9,000</td><td class="amount">₹1,18,000</td><td>Jun 2026</td><td><span class="status-badge success">Filed</span></td></tr>
+                  <tr><td><span class="id-badge">#GST-002</span></td><td>Sunil Sharma</td><td>09FGHIJ5678K1Z8</td><td class="amount">₹65,000</td><td class="amount">₹5,850</td><td class="amount">₹5,850</td><td class="amount">₹76,700</td><td>Jun 2026</td><td><span class="status-badge pending">Pending</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SETTINGS & REPORTS VIEWS ================= -->
+        <div id="transaction-history-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Transaction History</h1><p class="view-subtitle">Complete transaction audit log</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group">
+                <input type="text" class="table-search" placeholder="Search transactions...">
+                <select class="filter-select"><option value="all">All Types</option><option>Recharge</option><option>BBPS</option><option>AEPS</option><option>Payout</option><option>DMT</option></select>
+                <input type="date" class="form-input" style="padding:7px 12px; font-size:0.8rem;">
+                <input type="date" class="form-input" style="padding:7px 12px; font-size:0.8rem;">
+              </div>
+              <button class="primary-btn">Export CSV</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Service</th><th>Amount</th><th>Commission</th><th>Charge</th><th>Date & Time</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#TXN-90001</span></td><td>Rajesh Kumar</td><td>Mobile Recharge</td><td class="amount">₹599</td><td class="amount">₹14.97</td><td class="amount">₹0</td><td>17 Jun, 10:45 AM</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#TXN-90002</span></td><td>Sunil Sharma</td><td>BBPS - Electricity</td><td class="amount">₹3,450</td><td class="amount">₹34.50</td><td class="amount">₹5</td><td>17 Jun, 10:32 AM</td><td><span class="status-badge success">Success</span></td></tr>
+                  <tr><td><span class="id-badge">#TXN-90003</span></td><td>Amit Verma</td><td>AEPS Withdrawal</td><td class="amount">₹5,000</td><td class="amount">₹25.00</td><td class="amount">₹3</td><td>17 Jun, 10:15 AM</td><td><span class="status-badge pending">Pending</span></td></tr>
+                  <tr><td><span class="id-badge">#TXN-90004</span></td><td>Priya Singh</td><td>Payout NEFT</td><td class="amount">₹45,000</td><td class="amount">₹0</td><td class="amount">₹5</td><td>17 Jun, 09:50 AM</td><td><span class="status-badge success">Success</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span class="table-info">Showing 1-4 of 45,230 transactions</span>
+              <div class="pagination">
+                <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><span class="page-dots">...</span><button class="page-btn">9046</button><button class="page-btn">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="commission-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Commission</h1><p class="view-subtitle">Commission earned across all services</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search commission..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Service</th><th>Total Txns</th><th>Volume</th><th>Commission Rate</th><th>Total Commission</th><th>Period</th></tr></thead>
+                <tbody>
+                  <tr><td>Mobile Recharge</td><td>15,420</td><td class="amount">₹45,60,000</td><td>2.5%</td><td class="amount positive">₹1,14,000</td><td>Jun 2026</td></tr>
+                  <tr><td>DTH Recharge</td><td>3,210</td><td class="amount">₹12,40,000</td><td>3.0%</td><td class="amount positive">₹37,200</td><td>Jun 2026</td></tr>
+                  <tr><td>AEPS</td><td>8,450</td><td class="amount">₹68,00,000</td><td>1.5%</td><td class="amount positive">₹1,02,000</td><td>Jun 2026</td></tr>
+                  <tr><td>BBPS</td><td>5,670</td><td class="amount">₹24,30,000</td><td>1.0%</td><td class="amount positive">₹24,300</td><td>Jun 2026</td></tr>
+                  <tr><td>Payout</td><td>2,340</td><td class="amount">₹1,20,00,000</td><td>₹5/txn</td><td class="amount positive">₹11,700</td><td>Jun 2026</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="website-setting-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Website Setting</h1><p class="view-subtitle">Configure website appearance and features</p></div>
+          <div class="section-card">
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Website Name</label><input type="text" class="form-input" value="Mera Digital Pay"></div>
+                <div class="form-group"><label class="form-label">Tagline</label><input type="text" class="form-input" value="Your Digital Payment Partner"></div>
+                <div class="form-group"><label class="form-label">Support Email</label><input type="email" class="form-input" value="support@meradigitalpay.com"></div>
+                <div class="form-group"><label class="form-label">Support Phone</label><input type="tel" class="form-input" value="+91 98765 43210"></div>
+                <div class="form-group"><label class="form-label">WhatsApp Number</label><input type="tel" class="form-input" value="+91 98765 43210"></div>
+                <div class="form-group"><label class="form-label">Primary Color</label><input type="color" class="form-input" value="#3b82f6" style="height:42px;padding:4px;"></div>
+                <div class="form-group full-width"><label class="form-label">Footer Text</label><textarea class="form-input form-textarea" rows="3">© 2026 Mera Digital Pay. All rights reserved.</textarea></div>
+                <div class="form-group full-width"><label class="form-label">Announcement Banner</label><textarea class="form-input form-textarea" rows="2" placeholder="Enter announcement text..."></textarea></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn">Save Settings</button><button type="reset" class="secondary-btn">Reset</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="complain-all-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Complain All</h1><p class="view-subtitle">All partner and customer complaints</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <input type="text" class="table-search" placeholder="Search complaints...">
+              <select class="filter-select"><option value="all">All</option><option value="open">Open</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Ticket</th><th>Partner</th><th>Subject</th><th>Category</th><th>Priority</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#TKT-001</span></td><td>Rajesh Kumar</td><td>Recharge not processed</td><td>Recharge</td><td><span class="priority-badge high">High</span></td><td>17 Jun 2026</td><td><span class="status-badge pending">Open</span></td><td><button class="action-btn view-btn">Respond</button></td></tr>
+                  <tr><td><span class="id-badge">#TKT-002</span></td><td>Sunil Sharma</td><td>Commission not credited</td><td>Commission</td><td><span class="priority-badge medium">Medium</span></td><td>16 Jun 2026</td><td><span class="status-badge pending">Open</span></td><td><button class="action-btn view-btn">Respond</button></td></tr>
+                  <tr><td><span class="id-badge">#TKT-003</span></td><td>Amit Verma</td><td>Payout failed</td><td>Payout</td><td><span class="priority-badge low">Low</span></td><td>15 Jun 2026</td><td><span class="status-badge success">Resolved</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="commission-set-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Commission Set</h1><p class="view-subtitle">Configure commission rates for each service</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Service</th><th>Current Rate</th><th>Type</th><th>New Rate</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Mobile Recharge</td><td>2.5%</td><td>Percentage</td>
+                    <td><input type="text" class="form-input" value="2.5" style="width:80px;padding:6px 10px;font-size:0.8rem;"></td>
+                    <td><button class="action-btn approve-btn">Update</button></td>
+                  </tr>
+                  <tr>
+                    <td>DTH Recharge</td><td>3.0%</td><td>Percentage</td>
+                    <td><input type="text" class="form-input" value="3.0" style="width:80px;padding:6px 10px;font-size:0.8rem;"></td>
+                    <td><button class="action-btn approve-btn">Update</button></td>
+                  </tr>
+                  <tr>
+                    <td>AEPS</td><td>1.5%</td><td>Percentage</td>
+                    <td><input type="text" class="form-input" value="1.5" style="width:80px;padding:6px 10px;font-size:0.8rem;"></td>
+                    <td><button class="action-btn approve-btn">Update</button></td>
+                  </tr>
+                  <tr>
+                    <td>BBPS</td><td>1.0%</td><td>Percentage</td>
+                    <td><input type="text" class="form-input" value="1.0" style="width:80px;padding:6px 10px;font-size:0.8rem;"></td>
+                    <td><button class="action-btn approve-btn">Update</button></td>
+                  </tr>
+                  <tr>
+                    <td>Payout NEFT</td><td>₹5</td><td>Flat Rate</td>
+                    <td><input type="text" class="form-input" value="5" style="width:80px;padding:6px 10px;font-size:0.8rem;"></td>
+                    <td><button class="action-btn approve-btn">Update</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= MANAGE STAFF VIEW ================= -->
+        <div id="manage-staff-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Manage Staff</h1><p class="view-subtitle">Staff members and access management</p></div>
+          
+          <!-- Add Staff Form -->
+          <div class="section-card">
+            <div class="section-header"><h2 class="section-title">Add New Staff</h2></div>
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Staff name" required></div>
+                <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" placeholder="Email address" required></div>
+                <div class="form-group"><label class="form-label">Mobile *</label><input type="tel" class="form-input" placeholder="Mobile number" required></div>
+                <div class="form-group"><label class="form-label">Role *</label>
+                  <select class="form-input" required>
+                    <option value="">Select Role</option>
+                    <option>Super Admin</option>
+                    <option>Operations Manager</option>
+                    <option>Finance Manager</option>
+                    <option>Support Executive</option>
+                    <option>Data Entry</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label">Password *</label><input type="password" class="form-input" placeholder="Set password" required></div>
+                <div class="form-group"><label class="form-label">Confirm Password *</label><input type="password" class="form-input" placeholder="Confirm password" required></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn">Add Staff Member</button></div>
+            </form>
+          </div>
+
+          <!-- Staff List -->
+          <div class="section-card">
+            <div class="section-header"><h2 class="section-title">Current Staff</h2></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Last Login</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#STF-001</span></td><td>Admin User</td><td>admin@meradigitalpay.com</td><td><span class="type-badge api">Super Admin</span></td><td>17 Jun, 10:30 AM</td><td><span class="status-badge success">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#STF-002</span></td><td>Rohit Manager</td><td>rohit@meradigitalpay.com</td><td><span class="type-badge b2b">Ops Manager</span></td><td>17 Jun, 09:15 AM</td><td><span class="status-badge success">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn reject-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#STF-003</span></td><td>Neha Support</td><td>neha@meradigitalpay.com</td><td><span class="type-badge reseller">Support</span></td><td>16 Jun, 06:45 PM</td><td><span class="status-badge success">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn reject-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#STF-004</span></td><td>Sanjay Finance</td><td>sanjay@meradigitalpay.com</td><td><span class="type-badge bl">Finance</span></td><td>15 Jun, 05:30 PM</td><td><span class="status-badge inactive">Inactive</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn approve-btn">Enable</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="panel2-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mera Digital Pay - Admin Management Panel</title>
+  <meta name="description" content="Company API Admin Management Panel for Partner, Service, Fund Management">
+  <link rel="stylesheet" href="panel1-styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- Brand Section -->
+      <div class="sidebar-brand">
+        <div class="brand-logo-container">
+          <span class="brand-logo-icon">M</span>
+        </div>
+        <div class="brand-text-container">
+          <span class="brand-main">MERA DIGITAL</span>
+          <span class="brand-sub">PAY ADMIN</span>
+        </div>
+      </div>
+      
+      <!-- User Profile Card -->
+      <div class="user-profile">
+        <div class="user-avatar">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Hello Admin</span>
+          <span class="user-role">Super Administrator</span>
+        </div>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <ul class="sidebar-menu">
+        
+        <!-- Dashboard -->
+        <li class="menu-item active" data-view="dashboard-view">
+          <a href="#" class="menu-link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="menu-label">Dashboard</span>
+          </a>
+        </li>
+
+        <!-- Partner Section -->
+        <li class="menu-group-header" data-group="partner">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="menu-label">Partner Section</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list open">
+          <li class="menu-item submenu-item" data-view="all-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="api-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">API Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="b2b-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">B2B Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="reseller-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Reseller Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="bl-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">BL Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="add-partner-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Add Partner</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="all-adhikari-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Adhikari</span></a>
+          </li>
+        </ul>
+
+        <!-- AEPS KYC Sub-section -->
+        <li class="menu-group-header collapsed" data-group="aeps-kyc">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="menu-label">AEPS KYC</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="pending-aeps-kyc-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Pending AEPS KYC</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="approve-aeps-kyc-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Approve AEPS KYC</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="reject-aeps-kyc-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Reject AEPS KYC</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="delete-aeps-kyc-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">AEPS KYC Delete</span></a>
+          </li>
+        </ul>
+
+        <!-- Service Section -->
+        <li class="menu-group-header collapsed" data-group="service">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="menu-label">Service Section</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="all-service-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Service</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="add-service-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Add Service</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="package-manage-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Package Manage</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="all-api-detail-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All API Detail</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="all-partner-detail-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Partner Detail</span></a>
+          </li>
+        </ul>
+
+        <!-- Fund Manage Section -->
+        <li class="menu-group-header collapsed" data-group="fund-manage">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span class="menu-label">Fund Manage</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="partner-amount-lock-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Partner Amount Lock</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="partner-amount-release-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Partner Amount Release</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="partner-wallet-maintain-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Wallet Maintain</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="partner-wallet-credit-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Partner Wallet Credit</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="partner-wallet-debit-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Partner Wallet Debit</span></a>
+          </li>
+        </ul>
+
+        <!-- Fund Request Manage Section -->
+        <li class="menu-group-header collapsed" data-group="fund-request">
+          <div class="menu-group-title">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span class="menu-label">Fund Request Manage</span>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </li>
+        <ul class="submenu-list">
+          <li class="menu-item submenu-item" data-view="all-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">All Partner Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="api-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">API Partner Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="b2b-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">B2B Partner Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="reseller-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Reseller Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="approve-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Approve Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="pending-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Pending Fund Request</span></a>
+          </li>
+          <li class="menu-item submenu-item" data-view="reject-fund-request-view">
+            <a href="#" class="menu-link"><span class="submenu-dot"></span><span class="menu-label">Reject Fund Request</span></a>
+          </li>
+        </ul>
+
+      </ul>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <a href="panel2-operations.html" class="panel-switch-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 3L21 7L17 11M21 7H3M7 21L3 17L7 13M3 17H21"/></svg>
+          <span>Operations Panel →</span>
+        </a>
+        <div class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+          <svg viewBox="0 0 24 24" class="collapse-chevron"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="collapse-text">Collapse</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <main class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="globalSearch" placeholder="Search partners, services, funds...">
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="wallet-badge">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <div class="wallet-details">
+              <span class="wallet-label">Company Wallet</span>
+              <span class="wallet-amount">₹12,84,500.00</span>
+            </div>
+          </div>
+          <div class="badge-outline" id="notifyTrigger" title="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot"></span>
+          </div>
+          <div class="user-badge" title="Admin Profile">
+            <span class="user-badge-text">A</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views Container -->
+      <div class="content-body">
+        
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <div id="dashboard-view" class="tab-view active">
+          
+          <div class="view-header">
+            <h1 class="view-title">Admin Management Dashboard</h1>
+            <p class="view-subtitle">Partner, Service & Fund Management · Mera Digital Pay</p>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stats-card">
+              <div class="stats-info">
+                <span class="stats-name">Total Partners</span>
+                <span class="stats-val">1,247</span>
+                <span class="stats-sub">+32 this month</span>
+              </div>
+              <div class="stats-icon-box primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-info">
+                <span class="stats-name">Active Services</span>
+                <span class="stats-val">86</span>
+                <span class="stats-sub">4 new this week</span>
+              </div>
+              <div class="stats-icon-box success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-info">
+                <span class="stats-name">Pending Fund Requests</span>
+                <span class="stats-val">58</span>
+                <span class="stats-sub">₹4,32,000 total</span>
+              </div>
+              <div class="stats-icon-box warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-info">
+                <span class="stats-name">Locked Amount</span>
+                <span class="stats-val">₹8,45,000</span>
+                <span class="stats-sub">12 partners affected</span>
+              </div>
+              <div class="stats-icon-box danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Grid -->
+          <div class="section-card">
+            <div class="section-header">
+              <h2 class="section-title">Quick Actions</h2>
+            </div>
+            <div class="quick-actions-grid">
+              <div class="quick-action-tile" data-view="add-partner-view">
+                <div class="qa-icon bg-gradient-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <span class="qa-label">Add Partner</span>
+              </div>
+              <div class="quick-action-tile" data-view="add-service-view">
+                <div class="qa-icon bg-gradient-green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <span class="qa-label">Add Service</span>
+              </div>
+              <div class="quick-action-tile" data-view="partner-amount-lock-view">
+                <div class="qa-icon bg-gradient-orange">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <span class="qa-label">Lock Amount</span>
+              </div>
+              <div class="quick-action-tile" data-view="partner-amount-release-view">
+                <div class="qa-icon bg-gradient-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                </div>
+                <span class="qa-label">Release Amount</span>
+              </div>
+              <div class="quick-action-tile" data-view="pending-fund-request-view">
+                <div class="qa-icon bg-gradient-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <span class="qa-label">Pending Requests</span>
+              </div>
+              <div class="quick-action-tile" data-view="approve-fund-request-view">
+                <div class="qa-icon bg-gradient-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="qa-label">Approve Funds</span>
+              </div>
+              <div class="quick-action-tile" data-view="pending-aeps-kyc-view">
+                <div class="qa-icon bg-gradient-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="qa-label">AEPS KYC</span>
+              </div>
+              <div class="quick-action-tile" data-view="package-manage-view">
+                <div class="qa-icon bg-gradient-rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <span class="qa-label">Packages</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="section-card chart-card">
+              <div class="section-header">
+                <h2 class="section-title">Partner Distribution</h2>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="partnerChart"></canvas>
+              </div>
+            </div>
+            <div class="section-card chart-card">
+              <div class="section-header">
+                <h2 class="section-title">Fund Requests Trend</h2>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="fundChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Table -->
+          <div class="section-card">
+            <div class="section-header">
+              <h2 class="section-title">Recent Fund Requests</h2>
+              <div class="table-actions">
+                <select class="filter-select" id="dashboardFilter">
+                  <option value="all">All Requests</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="recentRequestsTable">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Partner Name</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="id-badge">#FR-1001</span></td>
+                    <td>Rajesh Kumar</td>
+                    <td><span class="type-badge api">API</span></td>
+                    <td class="amount">₹25,000</td>
+                    <td>17 Jun 2026</td>
+                    <td><span class="status-badge pending">Pending</span></td>
+                    <td><button class="action-btn approve-btn">Approve</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="id-badge">#FR-1002</span></td>
+                    <td>Sunil Sharma</td>
+                    <td><span class="type-badge b2b">B2B</span></td>
+                    <td class="amount">₹50,000</td>
+                    <td>17 Jun 2026</td>
+                    <td><span class="status-badge approved">Approved</span></td>
+                    <td><button class="action-btn view-btn">View</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="id-badge">#FR-1003</span></td>
+                    <td>Amit Verma</td>
+                    <td><span class="type-badge reseller">Reseller</span></td>
+                    <td class="amount">₹12,500</td>
+                    <td>16 Jun 2026</td>
+                    <td><span class="status-badge pending">Pending</span></td>
+                    <td><button class="action-btn approve-btn">Approve</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="id-badge">#FR-1004</span></td>
+                    <td>Priya Singh</td>
+                    <td><span class="type-badge api">API</span></td>
+                    <td class="amount">₹1,00,000</td>
+                    <td>16 Jun 2026</td>
+                    <td><span class="status-badge rejected">Rejected</span></td>
+                    <td><button class="action-btn view-btn">View</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="id-badge">#FR-1005</span></td>
+                    <td>Deepak Yadav</td>
+                    <td><span class="type-badge b2b">B2B</span></td>
+                    <td class="amount">₹35,000</td>
+                    <td>15 Jun 2026</td>
+                    <td><span class="status-badge approved">Approved</span></td>
+                    <td><button class="action-btn view-btn">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ALL PARTNER VIEW ================= -->
+        <div id="all-partner-view" class="tab-view">
+          <div class="view-header">
+            <h1 class="view-title">All Partners</h1>
+            <p class="view-subtitle">Complete list of all registered partners across categories</p>
+          </div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group">
+                <input type="text" class="table-search" placeholder="Search partners...">
+                <select class="filter-select">
+                  <option value="all">All Types</option>
+                  <option value="api">API Partner</option>
+                  <option value="b2b">B2B Partner</option>
+                  <option value="reseller">Reseller</option>
+                  <option value="bl">BL Partner</option>
+                </select>
+              </div>
+              <button class="primary-btn" data-view="add-partner-view">+ Add Partner</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Partner Name</th>
+                    <th>Mobile</th>
+                    <th>Type</th>
+                    <th>Wallet Balance</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#P-001</span></td><td>Rajesh Kumar</td><td>98765-43210</td><td><span class="type-badge api">API</span></td><td class="amount">₹1,25,000</td><td><span class="status-badge active">Active</span></td><td>12 Jan 2026</td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#P-002</span></td><td>Sunil Sharma</td><td>87654-32109</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹85,000</td><td><span class="status-badge active">Active</span></td><td>15 Feb 2026</td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#P-003</span></td><td>Amit Verma</td><td>76543-21098</td><td><span class="type-badge reseller">Reseller</span></td><td class="amount">₹42,500</td><td><span class="status-badge inactive">Inactive</span></td><td>20 Mar 2026</td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#P-004</span></td><td>Priya Singh</td><td>65432-10987</td><td><span class="type-badge api">API</span></td><td class="amount">₹2,10,000</td><td><span class="status-badge active">Active</span></td><td>05 Apr 2026</td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#P-005</span></td><td>Deepak Yadav</td><td>54321-09876</td><td><span class="type-badge bl">BL</span></td><td class="amount">₹67,800</td><td><span class="status-badge active">Active</span></td><td>18 May 2026</td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span class="table-info">Showing 1-5 of 1,247 partners</span>
+              <div class="pagination">
+                <button class="page-btn" disabled>‹</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <span class="page-dots">...</span>
+                <button class="page-btn">250</button>
+                <button class="page-btn">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= API PARTNER VIEW ================= -->
+        <div id="api-partner-view" class="tab-view">
+          <div class="view-header">
+            <h1 class="view-title">API Partners</h1>
+            <p class="view-subtitle">Partners integrated via API access</p>
+          </div>
+          <div class="section-card">
+            <div class="section-header">
+              <input type="text" class="table-search" placeholder="Search API partners...">
+              <button class="primary-btn" data-view="add-partner-view">+ Add API Partner</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>API Key</th><th>Wallet</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#AP-001</span></td><td>Rajesh Kumar</td><td><code class="api-key">sk_live_****3210</code></td><td class="amount">₹1,25,000</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#AP-002</span></td><td>Priya Singh</td><td><code class="api-key">sk_live_****0987</code></td><td class="amount">₹2,10,000</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#AP-003</span></td><td>Vikram Patel</td><td><code class="api-key">sk_live_****7654</code></td><td class="amount">₹78,200</td><td><span class="status-badge inactive">Inactive</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= B2B PARTNER VIEW ================= -->
+        <div id="b2b-partner-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">B2B Partners</h1><p class="view-subtitle">Business-to-Business partners</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search B2B partners..."><button class="primary-btn" data-view="add-partner-view">+ Add B2B Partner</button></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Business Name</th><th>Contact</th><th>Wallet</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#B2B-001</span></td><td>Sunil Enterprises</td><td>87654-32109</td><td class="amount">₹85,000</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#B2B-002</span></td><td>Deepak Trading Co.</td><td>65432-10987</td><td class="amount">₹1,50,000</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= RESELLER PARTNER VIEW ================= -->
+        <div id="reseller-partner-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Reseller Partners</h1><p class="view-subtitle">Authorized reseller network</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search reseller partners..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Reseller Name</th><th>Mobile</th><th>Wallet</th><th>Commission</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#RS-001</span></td><td>Amit Verma</td><td>76543-21098</td><td class="amount">₹42,500</td><td>2.5%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#RS-002</span></td><td>Rahul Gupta</td><td>98765-12340</td><td class="amount">₹31,200</td><td>3.0%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= BL PARTNER VIEW ================= -->
+        <div id="bl-partner-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">BL Partners</h1><p class="view-subtitle">Business Line partners</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search BL partners..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>Mobile</th><th>Wallet</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#BL-001</span></td><td>Deepak Yadav</td><td>54321-09876</td><td class="amount">₹67,800</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ADD PARTNER VIEW ================= -->
+        <div id="add-partner-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Add New Partner</h1><p class="view-subtitle">Register a new partner in the system</p></div>
+          <div class="section-card">
+            <form class="admin-form" id="addPartnerForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Partner Name *</label>
+                  <input type="text" class="form-input" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mobile Number *</label>
+                  <input type="tel" class="form-input" placeholder="Enter mobile number" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-input" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Partner Type *</label>
+                  <select class="form-input" required>
+                    <option value="">Select Type</option>
+                    <option value="api">API Partner</option>
+                    <option value="b2b">B2B Partner</option>
+                    <option value="reseller">Reseller Partner</option>
+                    <option value="bl">BL Partner</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">PAN Number</label>
+                  <input type="text" class="form-input" placeholder="Enter PAN number">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Aadhaar Number</label>
+                  <input type="text" class="form-input" placeholder="Enter Aadhaar number">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Address</label>
+                  <textarea class="form-input form-textarea" placeholder="Enter full address"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="primary-btn">Register Partner</button>
+                <button type="reset" class="secondary-btn">Reset Form</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= ALL ADHIKARI VIEW ================= -->
+        <div id="all-adhikari-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Adhikari</h1><p class="view-subtitle">Complete list of registered Adhikari agents</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search adhikari..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Adhikari Name</th><th>Mobile</th><th>Area</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#ADH-001</span></td><td>Ramesh Tiwari</td><td>91234-56789</td><td>Delhi NCR</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                  <tr><td><span class="id-badge">#ADH-002</span></td><td>Suresh Pandey</td><td>89012-34567</td><td>UP East</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn view-btn">View</button><button class="action-btn edit-btn">Edit</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= AEPS KYC VIEWS ================= -->
+        <div id="pending-aeps-kyc-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Pending AEPS KYC</h1><p class="view-subtitle">KYC documents awaiting verification</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>Document</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#KYC-201</span></td><td>Ravi Shankar</td><td>Aadhaar + PAN</td><td>16 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                  <tr><td><span class="id-badge">#KYC-202</span></td><td>Mohit Kumar</td><td>Aadhaar + PAN</td><td>15 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="approve-aeps-kyc-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Approved AEPS KYC</h1><p class="view-subtitle">Successfully verified KYC records</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>Document</th><th>Approved Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#KYC-101</span></td><td>Rajesh Kumar</td><td>Aadhaar + PAN</td><td>10 Jun 2026</td><td><span class="status-badge approved">Approved</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="reject-aeps-kyc-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Rejected AEPS KYC</h1><p class="view-subtitle">KYC documents that were rejected</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>Reason</th><th>Rejected Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#KYC-301</span></td><td>Anil Mishra</td><td>Blurry document</td><td>14 Jun 2026</td><td><span class="status-badge rejected">Rejected</span></td><td><button class="action-btn view-btn">Re-verify</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="delete-aeps-kyc-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">AEPS KYC Delete</h1><p class="view-subtitle">Manage KYC deletion requests</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner Name</th><th>Reason</th><th>Requested</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#DEL-001</span></td><td>Sanjay Gupta</td><td>Duplicate entry</td><td>16 Jun 2026</td><td><div class="action-group"><button class="action-btn reject-btn">Delete</button><button class="action-btn view-btn">Cancel</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SERVICE SECTION VIEWS ================= -->
+        <div id="all-service-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Services</h1><p class="view-subtitle">Manage all available services</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search services..."><button class="primary-btn" data-view="add-service-view">+ Add Service</button></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Service Name</th><th>Category</th><th>Commission</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#SVC-001</span></td><td>Mobile Recharge</td><td>Recharge</td><td>2.5%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn toggle-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#SVC-002</span></td><td>DTH Recharge</td><td>Recharge</td><td>3.0%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn toggle-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#SVC-003</span></td><td>AEPS</td><td>Banking</td><td>1.5%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn toggle-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#SVC-004</span></td><td>BBPS Bill Pay</td><td>Utility</td><td>1.0%</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn toggle-btn">Disable</button></div></td></tr>
+                  <tr><td><span class="id-badge">#SVC-005</span></td><td>Payout NEFT</td><td>Payout</td><td>₹5/txn</td><td><span class="status-badge inactive">Inactive</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn toggle-btn">Enable</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="add-service-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Add Service</h1><p class="view-subtitle">Register a new service in the platform</p></div>
+          <div class="section-card">
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Service Name *</label><input type="text" class="form-input" placeholder="Enter service name" required></div>
+                <div class="form-group"><label class="form-label">Category *</label><select class="form-input" required><option value="">Select Category</option><option>Recharge</option><option>Banking</option><option>Utility</option><option>Payout</option><option>Insurance</option></select></div>
+                <div class="form-group"><label class="form-label">Commission Type</label><select class="form-input"><option>Percentage</option><option>Flat Rate</option></select></div>
+                <div class="form-group"><label class="form-label">Commission Value</label><input type="text" class="form-input" placeholder="e.g., 2.5% or ₹5"></div>
+                <div class="form-group"><label class="form-label">API Provider</label><input type="text" class="form-input" placeholder="Provider name"></div>
+                <div class="form-group"><label class="form-label">Status</label><select class="form-input"><option>Active</option><option>Inactive</option></select></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn">Add Service</button><button type="reset" class="secondary-btn">Reset</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="package-manage-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Package Manage</h1><p class="view-subtitle">Create and manage service packages for partners</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search packages..."><button class="primary-btn">+ Create Package</button></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Package ID</th><th>Package Name</th><th>Services</th><th>Price</th><th>Partners</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#PKG-001</span></td><td>Basic Plan</td><td>5 services</td><td>₹999/mo</td><td>342</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn view-btn">View</button></div></td></tr>
+                  <tr><td><span class="id-badge">#PKG-002</span></td><td>Pro Plan</td><td>12 services</td><td>₹2,499/mo</td><td>186</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn view-btn">View</button></div></td></tr>
+                  <tr><td><span class="id-badge">#PKG-003</span></td><td>Enterprise Plan</td><td>All services</td><td>₹4,999/mo</td><td>89</td><td><span class="status-badge active">Active</span></td><td><div class="action-group"><button class="action-btn edit-btn">Edit</button><button class="action-btn view-btn">View</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="all-api-detail-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All API Detail</h1><p class="view-subtitle">API integration details and configurations</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>API Name</th><th>Provider</th><th>Base URL</th><th>Status</th><th>Last Hit</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td>Recharge API</td><td>Provider A</td><td><code class="api-key">https://api.provider-a.com/v1</code></td><td><span class="status-badge active">Live</span></td><td>2 min ago</td><td><button class="action-btn edit-btn">Configure</button></td></tr>
+                  <tr><td>AEPS API</td><td>ICICI Gateway</td><td><code class="api-key">https://aeps.icici.com/api</code></td><td><span class="status-badge active">Live</span></td><td>5 min ago</td><td><button class="action-btn edit-btn">Configure</button></td></tr>
+                  <tr><td>BBPS API</td><td>NPCI</td><td><code class="api-key">https://bbps.npci.org.in/api</code></td><td><span class="status-badge inactive">Down</span></td><td>1 hr ago</td><td><button class="action-btn edit-btn">Configure</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="all-partner-detail-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Partner Detail</h1><p class="view-subtitle">Comprehensive partner information and analytics</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Partner</th><th>Type</th><th>Total Txns</th><th>Volume</th><th>Commission Earned</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Rajesh Kumar</td><td><span class="type-badge api">API</span></td><td>12,450</td><td class="amount">₹45,00,000</td><td class="amount">₹1,12,500</td><td><span class="status-badge active">Active</span></td></tr>
+                  <tr><td>Sunil Sharma</td><td><span class="type-badge b2b">B2B</span></td><td>8,230</td><td class="amount">₹28,50,000</td><td class="amount">₹85,500</td><td><span class="status-badge active">Active</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= FUND MANAGE VIEWS ================= -->
+        <div id="partner-amount-lock-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Partner Amount Lock</h1><p class="view-subtitle">Lock partner wallet amounts</p></div>
+          <div class="section-card">
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Select Partner *</label><select class="form-input" required><option value="">Choose Partner</option><option>Rajesh Kumar - API</option><option>Sunil Sharma - B2B</option><option>Amit Verma - Reseller</option></select></div>
+                <div class="form-group"><label class="form-label">Lock Amount (₹) *</label><input type="number" class="form-input" placeholder="Enter amount" required></div>
+                <div class="form-group full-width"><label class="form-label">Reason for Lock</label><textarea class="form-input form-textarea" placeholder="Enter reason"></textarea></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn danger-btn">Lock Amount</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="partner-amount-release-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Partner Amount Release</h1><p class="view-subtitle">Release previously locked partner amounts</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner</th><th>Locked Amount</th><th>Lock Date</th><th>Reason</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#LK-001</span></td><td>Rajesh Kumar</td><td class="amount">₹50,000</td><td>14 Jun 2026</td><td>Security review</td><td><button class="action-btn approve-btn">Release</button></td></tr>
+                  <tr><td><span class="id-badge">#LK-002</span></td><td>Amit Verma</td><td class="amount">₹25,000</td><td>12 Jun 2026</td><td>Verification pending</td><td><button class="action-btn approve-btn">Release</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="partner-wallet-maintain-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Partner Wallet Maintain</h1><p class="view-subtitle">Adjust partner wallet balances manually</p></div>
+          <div class="section-card">
+            <form class="admin-form">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Select Partner *</label><select class="form-input" required><option value="">Choose Partner</option><option>Rajesh Kumar</option><option>Sunil Sharma</option><option>Amit Verma</option></select></div>
+                <div class="form-group"><label class="form-label">Action Type *</label><select class="form-input" required><option>Credit</option><option>Debit</option></select></div>
+                <div class="form-group"><label class="form-label">Amount (₹) *</label><input type="number" class="form-input" placeholder="Enter amount" required></div>
+                <div class="form-group"><label class="form-label">Transaction Ref</label><input type="text" class="form-input" placeholder="Reference number"></div>
+                <div class="form-group full-width"><label class="form-label">Remarks</label><textarea class="form-input form-textarea" placeholder="Enter remarks"></textarea></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn">Update Wallet</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="partner-wallet-credit-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Partner Wallet Credit</h1><p class="view-subtitle">History of all wallet credit transactions</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search credits..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Amount</th><th>Reference</th><th>Date</th><th>By</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#CR-001</span></td><td>Rajesh Kumar</td><td class="amount positive">+₹25,000</td><td>REF-20260617-001</td><td>17 Jun 2026</td><td>Admin</td></tr>
+                  <tr><td><span class="id-badge">#CR-002</span></td><td>Sunil Sharma</td><td class="amount positive">+₹50,000</td><td>REF-20260616-042</td><td>16 Jun 2026</td><td>Admin</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="partner-wallet-debit-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Partner Wallet Debit</h1><p class="view-subtitle">History of all wallet debit transactions</p></div>
+          <div class="section-card">
+            <div class="section-header"><input type="text" class="table-search" placeholder="Search debits..."></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Txn ID</th><th>Partner</th><th>Amount</th><th>Reference</th><th>Date</th><th>By</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#DB-001</span></td><td>Amit Verma</td><td class="amount negative">-₹12,500</td><td>REF-20260617-003</td><td>17 Jun 2026</td><td>System</td></tr>
+                  <tr><td><span class="id-badge">#DB-002</span></td><td>Deepak Yadav</td><td class="amount negative">-₹8,000</td><td>REF-20260616-015</td><td>16 Jun 2026</td><td>Admin</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= FUND REQUEST VIEWS ================= -->
+        <div id="all-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">All Partner Fund Requests</h1><p class="view-subtitle">Complete fund request history for all partner types</p></div>
+          <div class="section-card">
+            <div class="section-header">
+              <div class="table-search-group">
+                <input type="text" class="table-search" placeholder="Search requests...">
+                <select class="filter-select"><option value="all">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Request ID</th><th>Partner</th><th>Type</th><th>Amount</th><th>Bank Ref</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1001</span></td><td>Rajesh Kumar</td><td><span class="type-badge api">API</span></td><td class="amount">₹25,000</td><td>NEFT-2345</td><td>17 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                  <tr><td><span class="id-badge">#FR-1002</span></td><td>Sunil Sharma</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹50,000</td><td>IMPS-6789</td><td>17 Jun 2026</td><td><span class="status-badge approved">Approved</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                  <tr><td><span class="id-badge">#FR-1003</span></td><td>Amit Verma</td><td><span class="type-badge reseller">Reseller</span></td><td class="amount">₹12,500</td><td>UPI-1234</td><td>16 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                  <tr><td><span class="id-badge">#FR-1004</span></td><td>Priya Singh</td><td><span class="type-badge api">API</span></td><td class="amount">₹1,00,000</td><td>RTGS-5678</td><td>16 Jun 2026</td><td><span class="status-badge rejected">Rejected</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="api-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">API Partner Fund Requests</h1><p class="view-subtitle">Fund requests from API partners only</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner</th><th>Amount</th><th>Bank Ref</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1001</span></td><td>Rajesh Kumar</td><td class="amount">₹25,000</td><td>NEFT-2345</td><td>17 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                  <tr><td><span class="id-badge">#FR-1004</span></td><td>Priya Singh</td><td class="amount">₹1,00,000</td><td>RTGS-5678</td><td>16 Jun 2026</td><td><span class="status-badge rejected">Rejected</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="b2b-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">B2B Partner Fund Requests</h1><p class="view-subtitle">Fund requests from B2B partners</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Business</th><th>Amount</th><th>Bank Ref</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1002</span></td><td>Sunil Enterprises</td><td class="amount">₹50,000</td><td>IMPS-6789</td><td>17 Jun 2026</td><td><span class="status-badge approved">Approved</span></td><td><button class="action-btn view-btn">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="reseller-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Reseller Partner Fund Requests</h1><p class="view-subtitle">Fund requests from reseller partners</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Reseller</th><th>Amount</th><th>Bank Ref</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1003</span></td><td>Amit Verma</td><td class="amount">₹12,500</td><td>UPI-1234</td><td>16 Jun 2026</td><td><span class="status-badge pending">Pending</span></td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="approve-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Approved Fund Requests</h1><p class="view-subtitle">Successfully approved fund requests</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner</th><th>Type</th><th>Amount</th><th>Approved Date</th><th>Approved By</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1002</span></td><td>Sunil Sharma</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹50,000</td><td>17 Jun 2026</td><td>Admin</td><td><span class="status-badge approved">Approved</span></td></tr>
+                  <tr><td><span class="id-badge">#FR-1005</span></td><td>Deepak Yadav</td><td><span class="type-badge b2b">B2B</span></td><td class="amount">₹35,000</td><td>15 Jun 2026</td><td>Admin</td><td><span class="status-badge approved">Approved</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="pending-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Pending Fund Requests</h1><p class="view-subtitle">Fund requests awaiting approval</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner</th><th>Type</th><th>Amount</th><th>Submitted</th><th>Bank Ref</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1001</span></td><td>Rajesh Kumar</td><td><span class="type-badge api">API</span></td><td class="amount">₹25,000</td><td>17 Jun 2026</td><td>NEFT-2345</td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                  <tr><td><span class="id-badge">#FR-1003</span></td><td>Amit Verma</td><td><span class="type-badge reseller">Reseller</span></td><td class="amount">₹12,500</td><td>16 Jun 2026</td><td>UPI-1234</td><td><div class="action-group"><button class="action-btn approve-btn">Approve</button><button class="action-btn reject-btn">Reject</button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="reject-fund-request-view" class="tab-view">
+          <div class="view-header"><h1 class="view-title">Rejected Fund Requests</h1><p class="view-subtitle">Fund requests that were rejected</p></div>
+          <div class="section-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Partner</th><th>Type</th><th>Amount</th><th>Rejected Date</th><th>Reason</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="id-badge">#FR-1004</span></td><td>Priya Singh</td><td><span class="type-badge api">API</span></td><td class="amount">₹1,00,000</td><td>16 Jun 2026</td><td>Insufficient proof</td><td><span class="status-badge rejected">Rejected</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="panel1-app.js"></script>
+</body>
+</html>

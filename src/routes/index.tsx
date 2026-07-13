@@ -1,7 +1,7 @@
 import { AdvancedTransactionTable, ModernStatusBadge } from "../components/AdvancedTransactionTable";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { PartnerListPage, AddPartnerPage, AdhikariPage, KYCPage, PartnerManagementPage, FundRequestManagePage } from "./panel";
+import { PartnerListPage, AddPartnerPage, AdhikariPage, KYCPage, PartnerManagementPage, FundRequestManagePage, ApiKeysPage, IpWhitelistingPage } from "./panel";
 import API_BASE from "../config";
 import {
   LayoutDashboard, Smartphone, Tv, Fingerprint, Receipt, Banknote, Plane,
@@ -76,7 +76,7 @@ const sidebarGroups = [
   {
     label: "API SYSTEM",
     icon: Globe,
-    items: ["API Docs"],
+    items: ["API Panel Keys", "IP Whitelisting", "API Docs"],
   },
   {
     label: "Partner Section",
@@ -696,6 +696,8 @@ function ServicePageRenderer({ serviceName, setActivePage }: { serviceName: stri
   
   
     if (serviceName === "API Docs") return <ApiDocsPage />;
+    if (serviceName === "API Panel Keys") return <ApiKeysPage />;
+    if (serviceName === "IP Whitelisting") return <IpWhitelistingPage />;
     if (serviceName === "Add Partner") return <AddPartnerPage />;
     if (serviceName === "All Adhikari") return <AdhikariPage />;
     if (serviceName === "Partner Management") return <PartnerManagementPage />;

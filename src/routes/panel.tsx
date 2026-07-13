@@ -550,8 +550,8 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
                 { label: 'Mobile', value: partner.mobile },
                 { label: 'Partner Type', value: partner.userCategory },
                 { label: 'Company', value: partner.companyName || kyc?.companyName || '—' },
-                { label: 'State', value: partner.state || kyc?.personalState || kyc?.shopState || '—' },
-                { label: 'City', value: partner.city || kyc?.personalDistrict || kyc?.shopDistrict || '—' },
+                { label: 'State', value: partner.state || kyc?.state || kyc?.personalState || kyc?.shopState || '—' },
+                { label: 'City', value: partner.city || kyc?.city || kyc?.personalDistrict || kyc?.shopDistrict || '—' },
                 { label: 'PAN', value: partner.panNumber || kyc?.panNumber || '—' },
                 { label: 'Aadhaar', value: partner.aadhaarNumber || kyc?.aadharNumber || '—' },
                 { label: 'GST', value: kyc?.gstNumber || partner.gstNumber || '—' },
@@ -2150,7 +2150,7 @@ function FormField({ label, placeholder, type = "text", options, name }: {
 }
 
 
-function ApiKeysPage() {
+export function ApiKeysPage() {
   const [keys, setKeys] = useState<{ publicKey: string, secretKey: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [copiedPub, setCopiedPub] = useState(false);
@@ -2235,7 +2235,7 @@ function ApiKeysPage() {
   );
 }
 
-function IpWhitelistingPage() {
+export function IpWhitelistingPage() {
   const [ips, setIps] = useState<string[]>([]);
   const [newIp, setNewIp] = useState("");
 

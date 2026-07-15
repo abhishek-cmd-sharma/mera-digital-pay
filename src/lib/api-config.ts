@@ -4,7 +4,10 @@
 //      VITE_API_URL=https://api.meradigitalpay.com (production)
 // ============================================================
 
-export const API_BASE = import.meta.env.VITE_API_URL || 'https://api.meradigitalpay.com';
+const USE_PRODUCTION = false;
+export const API_BASE = USE_PRODUCTION 
+  ? 'https://api.meradigitalpay.com'
+  : 'http://localhost:5000';
 
 /** Build full URL: apiUrl('/api/v1/auth/login') */
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
@@ -19,9 +22,17 @@ export const authHeaders = (): Record<string, string> => {
 };
 
 /** Authenticated fetch wrapper */
-export const apiFetch = (path: string, options: RequestInit = {}) =>
-  fetch(apiUrl(path), {
+export const apiFetch = async (path: string, options: RequestInit = {}) => {
+  const res = await fetch(apiUrl(path), {
     ...options,
     headers: { ...authHeaders(), ...(options.headers || {}) },
   });
+  if (res.status === 401) {
+    localStorage.removeItem('token');
+    if (window.location.pathname !== '/admin/login' && window.location.pathname !== '/login') {
+      window.location.href = '/admin/login';
+    }
+  }
+  return res;
+};
 

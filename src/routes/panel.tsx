@@ -469,6 +469,7 @@ function PageContent({ activePage, searchQuery, setActivePage }: { activePage: s
 
 function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleStatus }: any) {
   const [rejectReason, setRejectReason] = useState('');
+  const [rejectStep, setRejectStep] = useState('overall');
   const [showRejectInput, setShowRejectInput] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState<{type:'success'|'error', text:string}|null>(null);
@@ -763,22 +764,36 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
             {partner.status === 'active' ? '⏸ Deactivate Account' : '▶ Activate Account'}
           </button>
 
-          <div className="flex gap-2 flex-wrap">
+          <div className="flex gap-2 flex-wrap items-center">
             {showRejectInput ? (
               <>
+                <select
+                  value={rejectStep} onChange={e => setRejectStep(e.target.value)}
+                  className="border border-border rounded-lg px-3 py-2 text-sm bg-background h-[38px]"
+                >
+                  <option value="overall">Overall (Full Reject)</option>
+                  <option value="mobile">Mobile / Email</option>
+                  <option value="pan">PAN Details</option>
+                  <option value="aadhar">Aadhaar Details</option>
+                  <option value="shop">Shop Details</option>
+                  <option value="bank">Bank Details</option>
+                  <option value="personal">Personal Details</option>
+                  <option value="documents">Documents</option>
+                  <option value="video">Video KYC</option>
+                </select>
                 <input
                   value={rejectReason} onChange={e => setRejectReason(e.target.value)}
                   placeholder="Rejection reason (optional)"
-                  className="border border-border rounded-lg px-3 py-2 text-sm bg-background min-w-[220px]"
+                  className="border border-border rounded-lg px-3 py-2 text-sm bg-background min-w-[220px] h-[38px]"
                 />
                 <button
-                  onClick={() => doAction(`partners/${partner._id}/kyc-reject`, { adminComments: rejectReason || 'Rejected by admin' }, () => { onReject(partner._id); setShowRejectInput(false); })}
+                  onClick={() => doAction(`partners/${partner._id}/kyc-reject`, { adminComments: rejectReason || 'Rejected by admin', stepName: rejectStep }, () => { onReject(partner._id); setShowRejectInput(false); })}
                   disabled={actionLoading}
-                  className="px-4 py-2 bg-rose-600 text-white rounded-lg text-sm font-medium hover:bg-rose-700 transition-all disabled:opacity-50"
+                  className="px-4 py-2 bg-rose-600 text-white rounded-lg text-sm font-medium hover:bg-rose-700 transition-all disabled:opacity-50 h-[38px]"
                 >
                   {actionLoading ? '...' : 'Confirm Reject'}
                 </button>
-                <button onClick={() => setShowRejectInput(false)} className="px-3 py-2 bg-muted rounded-lg text-sm">Cancel</button>
+                <button onClick={() => setShowRejectInput(false)} className="px-3 py-2 bg-muted rounded-lg text-sm h-[38px]">Cancel</button>
               </>
             ) : (
               <>

@@ -6,9 +6,9 @@ import {
   Clock, CheckCircle2, XCircle, Trash2, Settings, Package, FileText,
   Lock, Unlock, Wallet, CreditCard, ArrowDownCircle, ArrowUpCircle,
   Send, FileCheck, FileClock, FileX, ChevronLeft, ChevronDown,
-  LayoutDashboard, Bell, Search, User, Menu, X,
+  LayoutDashboard, Bell, Search, User, Menu, X, Edit,
   Banknote, Building2, Receipt, BarChart3, Globe, MessageSquare,
-  Percent, UserCog, TrendingUp, Eye, EyeOff,
+  Percent, UserCog, TrendingUp, Eye, EyeOff, Filter
 } from "lucide-react";
 
 
@@ -52,7 +52,6 @@ const sidebarSections: SidebarSection[] = [
     label: "Service Section",
     icon: Settings,
     items: [
-      { name: "All Service" },
       { name: "Add Service" },
       { name: "Package Manage" },
       { name: "Add Package" },
@@ -152,6 +151,31 @@ const sidebarSections: SidebarSection[] = [
       { name: "All Staff" },
       { name: "Add Staff" },
       { name: "Staff Permissions" },
+    ],
+  },
+  {
+    label: "Modules",
+    icon: Layers,
+    items: [
+      { name: "Service Categories" },
+      { name: "All Cities" },
+      { name: "User Types" },
+      { name: "All Service" },
+      { name: "All Plans" },
+      { name: "All Commission Slots" },
+      { name: "All Announcements" },
+    ],
+  },
+  {
+    label: "Company Bank",
+    items: [
+      { name: "View All Banks" },
+    ],
+  },
+  {
+    label: "User Manager",
+    items: [
+      { name: "View All Users" },
     ],
   },
 ];
@@ -384,6 +408,26 @@ function PageContent({ activePage, searchQuery, setActivePage }: { activePage: s
     case "All API Detail":
     case "All Partner Detail":
       return <ServicePage activePage={activePage} />;
+
+    /* -------- MODULES -------- */
+    case "Service Categories":
+      return <ServiceCategoriesPage />;
+    case "All Cities":
+      return <AllCitiesPage />;
+    case "User Types":
+      return <UserTypesPage />;
+    case "All Service":
+      return <AllServicesPage />;
+    case "All Plans":
+      return <AllPlansPage />;
+    case "All Commission Slots":
+      return <AllCommissionSlotsPage />;
+    case "All Announcements":
+      return <AllAnnouncementsPage />;
+    case "View All Banks":
+      return <ViewAllBanksPage />;
+    case "View All Users":
+      return <ViewAllUsersPage />;
 
     /* -------- PACKAGE SECTION -------- */
     case "Package Manage":
@@ -643,6 +687,21 @@ function PartnerDetailModal({ partner, onClose, onApprove, onReject, onToggleSta
                         <details className="mt-2 text-xs">
                           <summary className="cursor-pointer text-amber-500 font-medium">View Raw Data</summary>
                           <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.gstRawData || kyc.gstKyc?.rawData, null, 2)}</pre>
+                        </details>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Voter Verified Data (If any) */}
+                  {(kyc.voterRawData || kyc.voterIdNumber || partner.voterIdNumber) && (
+                    <div className="bg-purple-50/50 rounded-lg p-3 border border-purple-100">
+                      <p className="text-[10px] font-semibold text-purple-600 uppercase">Verified Voter ID</p>
+                      <p className="text-sm font-bold mt-1">{kyc.verifiedVoterName || kyc.voterRawData?.name || kyc.voterRawData?.client_name || '—'}</p>
+                      <p className="text-xs text-muted-foreground">{kyc.voterIdNumber || partner.voterIdNumber || kyc.voterRawData?.epic_number || ''}</p>
+                      {kyc.voterRawData && (
+                        <details className="mt-2 text-xs">
+                          <summary className="cursor-pointer text-purple-500 font-medium">View Raw Data</summary>
+                          <pre className="mt-1 p-2 bg-white rounded border overflow-auto max-h-32 text-[10px]">{JSON.stringify(kyc.voterRawData, null, 2)}</pre>
                         </details>
                       )}
                     </div>
@@ -1477,6 +1536,2035 @@ function ServicePage({ activePage }: { activePage: string }) {
         </div>
       </section>
     </>
+  );
+}
+
+export function ServiceCategoriesPage() {
+  const [categories, setCategories] = useState([
+    { id: 1, name: "B2B SERVICES", status: true, date: "27 Apr 2022 04:30 am" },
+    { id: 2, name: "ONLINE SERVICES", status: true, date: "27 Apr 2022 04:30 am" },
+  ]);
+  const [searchQuery, setSearchQuery] = useState('');
+  
+  const filteredCategories = categories.filter(c => 
+    c.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [editCategory, setEditCategory] = useState<any>(null);
+  const [formData, setFormData] = useState({ name: '' });
+
+  const toggleStatus = (id: number) => {
+    setCategories(categories.map(c => c.id === id ? { ...c, status: !c.status } : c));
+  };
+
+  const handleDelete = (id: number) => {
+    setCategories(categories.filter(c => c.id !== id));
+  };
+
+  const handleAddSubmit = (e: any) => {
+    e.preventDefault();
+    setCategories([...categories, {
+      id: categories.length ? Math.max(...categories.map(c => c.id)) + 1 : 1,
+      name: formData.name,
+      status: true,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }).toLowerCase()
+    }]);
+    setView('list');
+    setFormData({ name: '' });
+  };
+
+  const handleEditSubmit = (e: any) => {
+    e.preventDefault();
+    setCategories(categories.map(c => c.id === editCategory.id ? { ...c, name: formData.name } : c));
+    setView('list');
+    setEditCategory(null);
+    setFormData({ name: '' });
+  };
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="bg-white rounded border border-gray-200 p-6">
+        <h2 className="text-xl font-bold text-gray-800 mb-6">{view === 'add' ? 'Add New Category' : 'Edit Category'}</h2>
+        <form onSubmit={view === 'add' ? handleAddSubmit : handleEditSubmit} className="max-w-md flex flex-col gap-4">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">Service Category Name</label>
+            <input 
+              type="text" 
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ name: e.target.value.toUpperCase() })}
+              placeholder="Enter category name"
+              className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm"
+            />
+          </div>
+          <div className="flex items-center gap-3 mt-2">
+            <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+              {view === 'add' ? 'SAVE' : 'UPDATE'}
+            </button>
+            <button type="button" onClick={() => { setView('list'); setFormData({ name: '' }); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold transition-colors">
+              CANCEL
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded border border-gray-200">
+      <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-blue-50/30">
+        <h2 className="text-lg font-semibold text-gray-800">View All Service Categories</h2>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600">Search:</span>
+            <input 
+              type="text" 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+            />
+          </div>
+          <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold flex items-center gap-2">
+            <Plus className="h-4 w-4" /> ADD NEW
+          </button>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm text-left">
+          <thead>
+            <tr className="bg-[#0070a8] text-white">
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider">Service Category</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-32">Status</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-48">Created on</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-32">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredCategories.map((c) => (
+              <tr key={c.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                <td className="px-4 py-3 text-gray-700">{c.id}</td>
+                <td className="px-4 py-3 text-gray-800 uppercase">{c.name}</td>
+                <td className="px-4 py-3">
+                  <div onClick={() => toggleStatus(c.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${c.status ? 'bg-green-600' : 'bg-gray-300'}`}>
+                    <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${c.status ? 'left-[22px]' : 'left-1'}`}></div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-gray-700">{c.date}</td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-4">
+                    <button onClick={() => { setEditCategory(c); setFormData({ name: c.name }); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-5 w-5" /></button>
+                    <button onClick={() => handleDelete(c.id)} className="text-red-500 hover:text-red-700"><Trash2 className="h-5 w-5" /></button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+        <p className="text-sm text-gray-500">Showing 1 to {filteredCategories.length} of {filteredCategories.length} entries</p>
+        <div className="flex items-center">
+          <button className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50">Previous</button>
+          <button className="px-3 py-1.5 border-t border-b border-r border-[#0070a8] bg-[#0070a8] text-white text-sm">1</button>
+          <button className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50">Next</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AllCitiesPage() {
+  const allDummyCities = [
+    { id: 1, state: "Telangana", name: "Adilabad" },
+    { id: 2, state: "Uttar Pradesh", name: "Agra" },
+    { id: 3, state: "Maharashtra", name: "Ahmed Nagar" },
+    { id: 4, state: "Gujarat", name: "Ahmedabad City" },
+    { id: 5, state: "Mizoram", name: "Aizawl" },
+    { id: 6, state: "Rajasthan", name: "Ajmer" },
+    { id: 7, state: "Maharashtra", name: "Akola" },
+    { id: 8, state: "Uttar Pradesh", name: "Aligarh" },
+    { id: 9, state: "Uttar Pradesh", name: "Allahabad" },
+    { id: 10, state: "Kerala", name: "Alleppey" },
+    { id: 11, state: "Rajasthan", name: "Alwar" },
+    { id: 12, state: "Haryana", name: "Ambala" },
+    { id: 13, state: "Maharashtra", name: "Amravati" },
+    { id: 14, state: "Gujarat", name: "Amreli" },
+    { id: 15, state: "Punjab", name: "Amritsar" },
+    { id: 16, state: "Gujarat", name: "Anand" },
+    { id: 17, state: "Andhra Pradesh", name: "Anantapur" },
+    { id: 18, state: "Jammu and Kashmir", name: "Anantnag" },
+    { id: 19, state: "Odisha", name: "Angul" },
+    { id: 20, state: "Madhya Pradesh", name: "Anuppur" },
+  ];
+
+  const [cities, setCities] = useState(allDummyCities);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+
+  const filteredCities = cities.filter(c => 
+    c.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    c.state.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredCities.length / itemsPerPage);
+  const currentCities = filteredCities.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [newState, setNewState] = useState('Delhi');
+  const [newCityName, setNewCityName] = useState('');
+  const [editCity, setEditCity] = useState<any>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newCityName) {
+      if (view === 'edit' && editCity) {
+        setCities(cities.map(c => c.id === editCity.id ? { ...c, state: newState, name: newCityName } : c));
+      } else {
+        setCities([{ id: cities.length + 1, state: newState, name: newCityName }, ...cities]);
+      }
+      setView('list');
+      setNewCityName('');
+      setEditCity(null);
+    }
+  };
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New City' : 'Edit City'}</h2>
+          <button onClick={() => { setView('list'); setNewCityName(''); setEditCity(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL CITIES
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">State Name <span className="text-red-500">*</span></label>
+                <select value={newState} onChange={e => setNewState(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="Delhi">Delhi</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Mizoram">Mizoram</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Kerala">Kerala</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">City Name<span className="text-red-500">*</span></label>
+                <input type="text" required value={newCityName} onChange={e => setNewCityName(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+            </div>
+            <div className="mt-8 flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setNewCityName(''); setEditCity(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+          NEW CITY
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Cities</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input type="text" className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm text-left">
+          <thead>
+            <tr className="bg-[#0070a8] text-white">
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider">State</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider">City</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {currentCities.map((c) => (
+              <tr key={c.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                <td className="px-4 py-3 text-gray-700">{c.id}</td>
+                <td className="px-4 py-3 text-gray-700">{c.state}</td>
+                <td className="px-4 py-3 text-gray-700">{c.name}</td>
+                <td className="px-4 py-3">
+                  <button onClick={() => { setEditCity(c); setNewState(c.state); setNewCityName(c.name); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-5 w-5" /></button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
+      {/* Pagination Footer */}
+      <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+        <p className="text-sm text-gray-500">
+          Showing {filteredCities.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredCities.length)} of {filteredCities.length} entries
+        </p>
+        <div className="flex items-center">
+          <button 
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Previous
+          </button>
+          
+          {Array.from({ length: totalPages }).map((_, idx) => {
+            const page = idx + 1;
+            return (
+              <button 
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                  currentPage === page 
+                    ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                    : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                {page}
+              </button>
+            )
+          })}
+          
+          <button 
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  );
+}
+
+export function UserTypesPage() {
+  const [userTypes, setUserTypes] = useState([
+    { id: 1, type: "Whitelebel", date: "21 Jul 2021 06:33 pm", status: true },
+    { id: 2, type: "Super Distributor", date: "21 Jul 2021 06:33 pm", status: true },
+    { id: 3, type: "Distributor", date: "21 Jul 2021 06:33 pm", status: true },
+    { id: 4, type: "Retailer", date: "21 Jul 2021 06:33 pm", status: true },
+    { id: 6, type: "Employee", date: "16 Aug 2021 08:32 pm", status: true },
+  ]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [editType, setEditType] = useState<any>(null);
+  const [formData, setFormData] = useState({ type: '' });
+  const itemsPerPage = 10;
+
+  const filteredUserTypes = userTypes.filter(u => 
+    u.type.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredUserTypes.length / itemsPerPage);
+  const currentUserTypes = filteredUserTypes.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const toggleStatus = (id: number) => {
+    setUserTypes(userTypes.map(u => u.id === id ? { ...u, status: !u.status } : u));
+  };
+
+  const handleDelete = (id: number) => {
+    setUserTypes(userTypes.filter(u => u.id !== id));
+  };
+
+  const handleAddSubmit = (e: any) => {
+    e.preventDefault();
+    setUserTypes([...userTypes, {
+      id: userTypes.length ? Math.max(...userTypes.map(u => u.id)) + 1 : 1,
+      type: formData.type,
+      status: true,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }).toLowerCase()
+    }]);
+    setView('list');
+    setFormData({ type: '' });
+  };
+
+  const handleEditSubmit = (e: any) => {
+    e.preventDefault();
+    setUserTypes(userTypes.map(u => u.id === editType.id ? { ...u, type: formData.type } : u));
+    setView('list');
+    setEditType(null);
+    setFormData({ type: '' });
+  };
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="bg-white rounded border border-gray-200 p-6">
+        <h2 className="text-xl font-bold text-gray-800 mb-6">{view === 'add' ? 'Add New User Type' : 'Edit User Type'}</h2>
+        <form onSubmit={view === 'add' ? handleAddSubmit : handleEditSubmit} className="max-w-md flex flex-col gap-4">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">User Type Name</label>
+            <input 
+              type="text" 
+              required
+              value={formData.type}
+              onChange={(e) => setFormData({ type: e.target.value })}
+              placeholder="Enter user type"
+              className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm"
+            />
+          </div>
+          <div className="flex items-center gap-3 mt-2">
+            <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+              {view === 'add' ? 'SAVE' : 'UPDATE'}
+            </button>
+            <button type="button" onClick={() => { setView('list'); setFormData({ type: '' }); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold transition-colors">
+              CANCEL
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded border border-gray-200">
+      <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-gray-800">View All User Types</h2>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600">Search:</span>
+            <input 
+              type="text" 
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+            />
+          </div>
+          <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold flex items-center gap-2">
+            <Plus className="h-4 w-4" /> ADD NEW
+          </button>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm text-left">
+          <thead>
+            <tr className="bg-[#0070a8] text-white">
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Type</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider">Created on</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-32">Status</th>
+              <th className="px-4 py-3 font-semibold text-sm tracking-wider w-32">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {currentUserTypes.map((u) => (
+              <tr key={u.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                <td className="px-4 py-3 text-gray-700">{u.id}</td>
+                <td className="px-4 py-3 text-gray-700">{u.type}</td>
+                <td className="px-4 py-3 text-gray-700">{u.date}</td>
+                <td className="px-4 py-3">
+                  <div onClick={() => toggleStatus(u.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${u.status ? 'bg-green-600' : 'bg-gray-300'}`}>
+                    <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${u.status ? 'left-[22px]' : 'left-1'}`}></div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-gray-700">
+                  <div className="flex items-center gap-4">
+                    <button onClick={() => { setEditType(u); setFormData({ type: u.type }); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-5 w-5" /></button>
+                    <button onClick={() => handleDelete(u.id)} className="text-red-500 hover:text-red-700"><Trash2 className="h-5 w-5" /></button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
+      {/* Pagination Footer */}
+      <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+        <p className="text-sm text-gray-500">
+          Showing {filteredUserTypes.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredUserTypes.length)} of {filteredUserTypes.length} entries
+        </p>
+        <div className="flex items-center">
+          <button 
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Previous
+          </button>
+          
+          {Array.from({ length: totalPages }).map((_, idx) => {
+            const page = idx + 1;
+            return (
+              <button 
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                  currentPage === page 
+                    ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                    : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                {page}
+              </button>
+            )
+          })}
+          
+          <button 
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AllServicesPage() {
+  const [services, setServices] = useState([
+    { id: 11, title: "Mini Statement", category: "", type: "NA", date: "3 Oct 2021 06:00 pm", status: true },
+    { id: 12, title: "Micro ATM", category: "B2B SERVICES", type: "Internal Service", date: "3 Oct 2021 06:00 pm", status: true },
+    { id: 13, title: "Fund Transfer", category: "B2B SERVICES", type: "Internal Service", date: "3 Oct 2021 06:01 pm", status: true },
+    { id: 14, title: "UTI Pan Card", category: "B2B SERVICES", type: "Internal Service", date: "3 Oct 2021 06:02 pm", status: false },
+    { id: 15, title: "Account Opening", category: "", type: "NA", date: "3 Oct 2021 06:02 pm", status: false },
+    { id: 16, title: "FastTag", category: "B2B SERVICES", type: "Internal Service", date: "3 Oct 2021 06:03 pm", status: true },
+    { id: 17, title: "Transaction History", category: "", type: "NA", date: "3 Oct 2021 06:18 pm", status: true },
+    { id: 18, title: "UPI Collection", category: "B2B SERVICES", type: "Internal Service", date: "21 Nov 2021 01:50 pm", status: true },
+    { id: 19, title: "Insurance", category: "", type: "NA", date: "21 Nov 2021 01:50 pm", status: true },
+    { id: 20, title: "Bus Booking", category: "B2B SERVICES", type: "Internal Service", date: "21 Nov 2021 01:50 pm", status: false },
+    { id: 21, title: "Mobile Recharge", category: "B2B SERVICES", type: "Internal Service", date: "22 Nov 2021 10:00 am", status: true },
+    { id: 22, title: "DTH Recharge", category: "B2B SERVICES", type: "Internal Service", date: "22 Nov 2021 10:15 am", status: true },
+    { id: 23, title: "Electricity Bill", category: "B2B SERVICES", type: "Internal Service", date: "22 Nov 2021 10:30 am", status: true },
+    { id: 24, title: "Water Bill", category: "B2B SERVICES", type: "Internal Service", date: "22 Nov 2021 10:45 am", status: false },
+    { id: 25, title: "Gas Bill", category: "B2B SERVICES", type: "Internal Service", date: "22 Nov 2021 11:00 am", status: true },
+    { id: 26, title: "Credit Card Bill", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 09:00 am", status: true },
+    { id: 27, title: "Flight Booking", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 09:30 am", status: true },
+    { id: 28, title: "Train Booking", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 10:00 am", status: false },
+    { id: 29, title: "Hotel Booking", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 10:30 am", status: true },
+    { id: 30, title: "Gift Cards", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 11:00 am", status: true },
+    { id: 31, title: "Loan EMI", category: "B2B SERVICES", type: "Internal Service", date: "23 Nov 2021 11:30 am", status: true },
+  ]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+  
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [newCategory, setNewCategory] = useState('ONLINE SERVICES');
+  const [newTitle, setNewTitle] = useState('');
+  const [newType, setNewType] = useState('');
+  const [editService, setEditService] = useState<any>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newTitle && newCategory && newType) {
+      if (view === 'edit' && editService) {
+        setServices(services.map(s => s.id === editService.id ? { ...s, title: newTitle, category: newCategory, type: newType } : s));
+      } else {
+        setServices([{ 
+          id: services.length ? Math.max(...services.map(s => s.id)) + 1 : 1, 
+          title: newTitle, 
+          category: newCategory, 
+          type: newType, 
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }).toLowerCase(),
+          status: true 
+        }, ...services]);
+      }
+      setView('list');
+      setNewTitle('');
+      setNewType('');
+      setEditService(null);
+    }
+  };
+
+  const toggleStatus = (id: number) => {
+    setServices(services.map(s => s.id === id ? { ...s, status: !s.status } : s));
+  };
+
+  const filteredServices = services.filter(s => 
+    s.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    s.category.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    s.type.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredServices.length / itemsPerPage);
+  const currentServices = filteredServices.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New Service' : 'Edit Service'}</h2>
+          <button onClick={() => { setView('list'); setNewTitle(''); setNewType(''); setEditService(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL SERVICES
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Service Category <span className="text-red-500">*</span></label>
+                <select required value={newCategory} onChange={e => setNewCategory(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="ONLINE SERVICES">ONLINE SERVICES</option>
+                  <option value="B2B SERVICES">B2B SERVICES</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Service Name <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="Enter service title" required value={newTitle} onChange={e => setNewTitle(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Image/Icon</label>
+                <input type="file" className="w-full border border-gray-300 rounded px-3 py-1.5 outline-none focus:border-[#0070a8] text-sm file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Service Type <span className="text-red-500">*</span></label>
+                <select required value={newType} onChange={e => setNewType(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="">-- select --</option>
+                  <option value="Internal Service">Internal Service</option>
+                  <option value="External API">External API</option>
+                </select>
+              </div>
+            </div>
+            <div className="mt-8 flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setNewTitle(''); setNewType(''); setEditService(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+          <Plus className="h-4 w-4" /> ADD NEW SERVICE
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Services</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+              />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-12">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Service Title</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Service Category</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Service Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Created on</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentServices.map((s) => (
+                <tr key={s.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                  <td className="px-4 py-3 text-gray-700">{s.id}</td>
+                  <td className="px-4 py-3 text-gray-700 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-md bg-blue-50 text-blue-500 flex items-center justify-center border border-blue-100">
+                      <Settings className="w-4 h-4" />
+                    </div>
+                    {s.title}
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">{s.category}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.type}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.date}</td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(s.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${s.status ? 'bg-green-600' : 'bg-red-600'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${s.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <button onClick={() => { setEditService(s); setNewTitle(s.title); setNewCategory(s.category); setNewType(s.type); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-5 w-5" /></button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        
+      {/* Pagination Footer */}
+      <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+        <p className="text-sm text-gray-500">
+          Showing {filteredServices.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredServices.length)} of {filteredServices.length} entries
+        </p>
+        <div className="flex items-center">
+          <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const page = idx + 1;
+              return (
+                <button 
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                    currentPage === page 
+                      ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            })}
+            
+            <button 
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AllPlansPage() {
+  const [plans, setPlans] = useState([
+    { id: 7, type: "Retailer", name: "Retailer Plan", date: "23 Dec 2022 12:20 pm", status: true },
+    { id: 8, type: "Distributor", name: "Distributor Plan", date: "28 Dec 2022 05:24 pm", status: true },
+    { id: 10, type: "Super Distributor", name: "Super Distributor Basic", date: "14 Feb 2023 05:58 pm", status: true },
+  ]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+  
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [newUserType, setNewUserType] = useState('Retailer');
+  const [newPlanName, setNewPlanName] = useState('');
+  const [editPlan, setEditPlan] = useState<any>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newUserType && newPlanName) {
+      if (view === 'edit' && editPlan) {
+        setPlans(plans.map(p => p.id === editPlan.id ? { ...p, type: newUserType, name: newPlanName } : p));
+      } else {
+        setPlans([{ 
+          id: plans.length ? Math.max(...plans.map(p => p.id)) + 1 : 1, 
+          type: newUserType, 
+          name: newPlanName, 
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }).toLowerCase(),
+          status: true 
+        }, ...plans]);
+      }
+      setView('list');
+      setNewUserType('Retailer');
+      setNewPlanName('');
+      setEditPlan(null);
+    }
+  };
+
+  const toggleStatus = (id: number) => {
+    setPlans(plans.map(p => p.id === id ? { ...p, status: !p.status } : p));
+  };
+
+  const handleDelete = (id: number) => {
+    setPlans(plans.filter(p => p.id !== id));
+  };
+
+  const filteredPlans = plans.filter(p => 
+    p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    p.type.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredPlans.length / itemsPerPage) || 1;
+  const currentPlans = filteredPlans.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New Plan' : 'Edit Plan'}</h2>
+          <button onClick={() => { setView('list'); setNewUserType('Retailer'); setNewPlanName(''); setEditPlan(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL PLANS
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Select User Type <span className="text-red-500">*</span></label>
+                <select required value={newUserType} onChange={e => setNewUserType(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="Retailer">Retailer</option>
+                  <option value="Distributor">Distributor</option>
+                  <option value="Super Distributor">Super Distributor</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Plan Name</label>
+                <input type="text" placeholder="Enter Plan title" value={newPlanName} onChange={e => setNewPlanName(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+            </div>
+            <div className="mt-8 flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setNewUserType('Retailer'); setNewPlanName(''); setEditPlan(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+          <Plus className="h-4 w-4" /> ADD NEW PLAN
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Plans</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+              />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Plan Name</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Created on</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentPlans.map((p) => (
+                <tr key={p.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                  <td className="px-4 py-3 text-gray-700">{p.id}</td>
+                  <td className="px-4 py-3 text-gray-700">{p.type}</td>
+                  <td className="px-4 py-3 text-gray-700">{p.name}</td>
+                  <td className="px-4 py-3 text-gray-700">{p.date}</td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(p.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${p.status ? 'bg-green-600' : 'bg-red-600'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${p.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div className="flex items-center gap-3">
+                      <button onClick={() => { setEditPlan(p); setNewUserType(p.type); setNewPlanName(p.name); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-4 w-4" /></button>
+                      <button onClick={() => handleDelete(p.id)} className="text-red-500 hover:text-red-700"><Trash2 className="h-4 w-4" /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        
+        {/* Pagination Footer */}
+        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+          <p className="text-sm text-gray-500">
+            Showing {filteredPlans.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredPlans.length)} of {filteredPlans.length} entries
+          </p>
+          <div className="flex items-center">
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const page = idx + 1;
+              return (
+                <button 
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                    currentPage === page 
+                      ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            })}
+            
+            <button 
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AllCommissionSlotsPage() {
+  const [slots, setSlots] = useState([
+    { id: 1, userType: "Retailer", service: "Mobile Recharge", subService: "Airtel", commType: "By Percentage", range: "Rs 1.00 - 1000.00", amount: "2.00 %", plan: "Retailer Plan", chain: "Chain", status: true },
+    { id: 2, userType: "Distributor", service: "Mobile Recharge", subService: "Airtel", commType: "By Percentage", range: "Rs 1.00 - 1000.00", amount: "4.00 %", plan: "Distributor Plan", chain: "Chain", status: true },
+    { id: 3, userType: "Retailer", service: "AEPS", subService: "", commType: "By Percentage", range: "Rs 1.00 - 1000.00", amount: "5.00 %", plan: "Retailer Plan", chain: "Chain", status: true },
+    { id: 4, userType: "Distributor", service: "AEPS", subService: "", commType: "By Percentage", range: "Rs 1.00 - 1000.00", amount: "3.00 %", plan: "Distributor Plan", chain: "Chain", status: true },
+    { id: 5, userType: "Retailer", service: "Aadhar Pay", subService: "", commType: "By Percentage", range: "Rs 1.00 - 1000.00", amount: "5.00 %", plan: "Retailer Plan", chain: "Self", status: true },
+    { id: 7, userType: "Retailer", service: "Money Transfer", subService: "", commType: "By Amount", range: "Rs 1.00 - 1000.00", amount: "Rs 5.00", plan: "Retailer Plan", chain: "Self", status: true },
+    { id: 8, userType: "Distributor", service: "Move To Bank", subService: "IMPS", commType: "By Amount", range: "Rs 1.00 - 1000.00", amount: "Rs 3.00", plan: "Distributor Plan", chain: "Self", status: true },
+  ]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+  
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [editSlot, setEditSlot] = useState<any>(null);
+  
+  const [formData, setFormData] = useState({
+    userType: 'Retailer',
+    plan: 'Retailer Plan',
+    service: '',
+    commType: '',
+    fromAmount: '',
+    toAmount: '',
+    transactionType: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formData.userType && formData.plan) {
+      if (view === 'edit' && editSlot) {
+        setSlots(slots.map(s => s.id === editSlot.id ? { ...s, userType: formData.userType, plan: formData.plan, service: formData.service || s.service, commType: formData.commType || s.commType, range: formData.fromAmount && formData.toAmount ? `Rs ${formData.fromAmount} - ${formData.toAmount}` : s.range, chain: formData.transactionType || s.chain } : s));
+      } else {
+        setSlots([{ 
+          id: slots.length ? Math.max(...slots.map(s => s.id)) + 1 : 1, 
+          userType: formData.userType, 
+          service: formData.service || "New Service",
+          subService: "",
+          commType: formData.commType || "By Amount",
+          range: formData.fromAmount && formData.toAmount ? `Rs ${formData.fromAmount} - ${formData.toAmount}` : "Rs 1.00 - 1000.00",
+          amount: "Rs 0.00",
+          plan: formData.plan, 
+          chain: formData.transactionType || "Self",
+          status: true 
+        }, ...slots]);
+      }
+      setView('list');
+      setEditSlot(null);
+    }
+  };
+
+  const toggleStatus = (id: number) => {
+    setSlots(slots.map(s => s.id === id ? { ...s, status: !s.status } : s));
+  };
+
+  const handleDelete = (id: number) => {
+    setSlots(slots.filter(s => s.id !== id));
+  };
+
+  const filteredSlots = slots.filter(s => 
+    s.userType.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    s.service.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    s.plan.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredSlots.length / itemsPerPage) || 1;
+  const currentSlots = filteredSlots.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add Commission Slot' : 'Edit Commission Slot'}</h2>
+          <button onClick={() => setView('list')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL SLOTS
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">User Type <span className="text-red-500">*</span></label>
+                <select required value={formData.userType} onChange={e => setFormData({...formData, userType: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="Retailer">Retailer</option>
+                  <option value="Distributor">Distributor</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Plan <span className="text-red-500">*</span></label>
+                <select required value={formData.plan} onChange={e => setFormData({...formData, plan: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="Retailer Plan">Retailer Plan</option>
+                  <option value="Distributor Plan">Distributor Plan</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Service <span className="text-red-500">*</span></label>
+                <select required value={formData.service} onChange={e => setFormData({...formData, service: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="">-- Choose --</option>
+                  <option value="Mobile Recharge">Mobile Recharge</option>
+                  <option value="AEPS">AEPS</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Commission Type <span className="text-red-500">*</span></label>
+                <select required value={formData.commType} onChange={e => setFormData({...formData, commType: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="">-- Choose --</option>
+                  <option value="By Percentage">By Percentage</option>
+                  <option value="By Amount">By Amount</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">From Amount <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="From Amount" value={formData.fromAmount} onChange={e => setFormData({...formData, fromAmount: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">To Amount <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="To Amount" value={formData.toAmount} onChange={e => setFormData({...formData, toAmount: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Transaction Type <span className="text-red-500">*</span></label>
+                <select required value={formData.transactionType} onChange={e => setFormData({...formData, transactionType: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="">-- Choose --</option>
+                  <option value="Chain">Chain</option>
+                  <option value="Self">Self</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">For Any Specific User</label>
+                <input type="text" placeholder="Enter User Login Id" className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+            </div>
+            <div className="mt-8 flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => setView('list')} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+          <Plus className="h-4 w-4" /> ADD NEW SLOT
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Commission Slots</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+              />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Service</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Commision Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Amount Range</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Amount / Percentage</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Plan</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Chain Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentSlots.map((s) => (
+                <tr key={s.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                  <td className="px-4 py-3 text-gray-700">{s.id}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.userType}</td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div>{s.service}</div>
+                    {s.subService && <div className="text-blue-500 font-semibold">{s.subService}</div>}
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">{s.commType}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.range}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.amount}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.plan}</td>
+                  <td className="px-4 py-3 text-gray-700">{s.chain}</td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(s.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${s.status ? 'bg-green-600' : 'bg-red-600'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${s.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div className="flex flex-col gap-1">
+                      <button onClick={() => { setEditSlot(s); setFormData({ ...formData, userType: s.userType, plan: s.plan, service: s.service, commType: s.commType, transactionType: s.chain }); setView('edit'); }} className="text-blue-500 hover:text-blue-700 w-fit"><Edit className="h-4 w-4" /></button>
+                      <button onClick={() => handleDelete(s.id)} className="text-red-500 hover:text-red-700 w-fit"><Trash2 className="h-4 w-4" /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        
+        {/* Pagination Footer */}
+        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+          <p className="text-sm text-gray-500">
+            Showing {filteredSlots.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredSlots.length)} of {filteredSlots.length} entries
+          </p>
+          <div className="flex items-center">
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const page = idx + 1;
+              return (
+                <button 
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                    currentPage === page 
+                      ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            })}
+            
+            <button 
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AllAnnouncementsPage() {
+  const [announcements, setAnnouncements] = useState([
+    { 
+      id: 1, 
+      userType: "Retailer", 
+      message: "Welcome to Dactilar Technologies Pvt LTD | Please call +91-8700335031, +91-9939999463 for any queries", 
+      created: "2023-01-18 16:54:09", 
+      updated: "2023-01-19 12:12:05", 
+      status: true 
+    }
+  ]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+  
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [userType, setUserType] = useState('');
+  const [message, setMessage] = useState('');
+  const [editAnnouncement, setEditAnnouncement] = useState<any>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (userType && message) {
+      const now = new Date();
+      const dateStr = now.toISOString().replace('T', ' ').slice(0, 19);
+      if (view === 'edit' && editAnnouncement) {
+        setAnnouncements(announcements.map(a => a.id === editAnnouncement.id ? { ...a, userType, message, updated: dateStr } : a));
+      } else {
+        setAnnouncements([{ 
+          id: announcements.length ? Math.max(...announcements.map(a => a.id)) + 1 : 1, 
+          userType, 
+          message, 
+          created: dateStr, 
+          updated: dateStr, 
+          status: true 
+        }, ...announcements]);
+      }
+      setView('list');
+      setUserType('');
+      setMessage('');
+      setEditAnnouncement(null);
+    }
+  };
+
+  const toggleStatus = (id: number) => {
+    setAnnouncements(announcements.map(a => a.id === id ? { ...a, status: !a.status } : a));
+  };
+
+  const handleDelete = (id: number) => {
+    setAnnouncements(announcements.filter(a => a.id !== id));
+  };
+
+  const filteredAnnouncements = announcements.filter(a => 
+    a.userType.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    a.message.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredAnnouncements.length / itemsPerPage) || 1;
+  const currentAnnouncements = filteredAnnouncements.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New Announcement' : 'Edit Announcement'}</h2>
+          <button onClick={() => { setView('list'); setUserType(''); setMessage(''); setEditAnnouncement(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL ANNOUNCEMENTS
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">For User Type <span className="text-red-500">*</span></label>
+              <select required value={userType} onChange={e => setUserType(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                <option value="">-- Choose --</option>
+                <option value="Retailer">Retailer</option>
+                <option value="Distributor">Distributor</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Announcement Message <span className="text-red-500">*</span></label>
+              <input type="text" value={message} onChange={e => setMessage(e.target.value)} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+            </div>
+            <div className="flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setUserType(''); setMessage(''); setEditAnnouncement(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+          <Plus className="h-4 w-4" /> ADD NEW ANNOUNCEMENT
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Announcements</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+              />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-[350px]">Message</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Created on</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Updated on</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentAnnouncements.map((a) => (
+                <tr key={a.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                  <td className="px-4 py-3 text-gray-700">{a.id}</td>
+                  <td className="px-4 py-3 text-gray-700">{a.userType}</td>
+                  <td className="px-4 py-3 text-gray-700">{a.message}</td>
+                  <td className="px-4 py-3 text-gray-700">{a.created}</td>
+                  <td className="px-4 py-3 text-gray-700">{a.updated}</td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(a.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${a.status ? 'bg-green-600' : 'bg-red-600'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${a.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div className="flex items-center gap-3">
+                      <button onClick={() => { setEditAnnouncement(a); setUserType(a.userType); setMessage(a.message); setView('edit'); }} className="text-blue-500 hover:text-blue-700"><Edit className="h-4 w-4" /></button>
+                      <button onClick={() => handleDelete(a.id)} className="text-red-500 hover:text-red-700"><Trash2 className="h-4 w-4" /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        
+        {/* Pagination Footer */}
+        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+          <p className="text-sm text-gray-500">
+            Showing {filteredAnnouncements.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredAnnouncements.length)} of {filteredAnnouncements.length} entries
+          </p>
+          <div className="flex items-center">
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const page = idx + 1;
+              return (
+                <button 
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                    currentPage === page 
+                      ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            })}
+            
+            <button 
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ViewAllBanksPage() {
+  const [banks, setBanks] = useState([
+    { 
+      id: 3, 
+      bankName: "A B BANK LIMITED", 
+      accountHolder: "dvfdkvkfd", 
+      accountNo: "34543435", 
+      ifscCode: "dfmvkdfm", 
+      status: true 
+    }
+  ]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const itemsPerPage = 10;
+  
+  const [view, setView] = useState<'list'|'add'|'edit'>('list');
+  const [editBank, setEditBank] = useState<any>(null);
+  
+  const [formData, setFormData] = useState({
+    bankName: '',
+    accountHolder: '',
+    accountNo: '',
+    ifscCode: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formData.bankName && formData.accountHolder && formData.accountNo && formData.ifscCode) {
+      if (view === 'edit' && editBank) {
+        setBanks(banks.map(b => b.id === editBank.id ? { ...b, ...formData } : b));
+      } else {
+        setBanks([{ 
+          id: banks.length ? Math.max(...banks.map(b => b.id)) + 1 : 1, 
+          ...formData,
+          status: true 
+        }, ...banks]);
+      }
+      setView('list');
+      setFormData({ bankName: '', accountHolder: '', accountNo: '', ifscCode: '' });
+      setEditBank(null);
+    }
+  };
+
+  const toggleStatus = (id: number) => {
+    setBanks(banks.map(b => b.id === id ? { ...b, status: !b.status } : b));
+  };
+
+  const handleDelete = (id: number) => {
+    setBanks(banks.filter(b => b.id !== id));
+  };
+
+  const filteredBanks = banks.filter(b => 
+    b.bankName.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    b.accountHolder.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    b.accountNo.includes(searchQuery) ||
+    b.ifscCode.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredBanks.length / itemsPerPage) || 1;
+  const currentBanks = filteredBanks.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New Account' : 'Edit Account'}</h2>
+          <button onClick={() => { setView('list'); setFormData({ bankName: '', accountHolder: '', accountNo: '', ifscCode: '' }); setEditBank(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL ACCOUNTS
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Bank Name <span className="text-red-500">*</span></label>
+                <select required value={formData.bankName} onChange={e => setFormData({...formData, bankName: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="">Select Bank</option>
+                  <option value="A B BANK LIMITED">A B BANK LIMITED</option>
+                  <option value="HDFC BANK">HDFC BANK</option>
+                  <option value="ICICI BANK">ICICI BANK</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Account Holder Name <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="Account Holder Name" value={formData.accountHolder} onChange={e => setFormData({...formData, accountHolder: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Account Number <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="Account Number" value={formData.accountNo} onChange={e => setFormData({...formData, accountNo: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">IFSC Code <span className="text-red-500">*</span></label>
+                <input type="text" placeholder="IFSC Code" value={formData.ifscCode} onChange={e => setFormData({...formData, ifscCode: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setFormData({ bankName: '', accountHolder: '', accountNo: '', ifscCode: '' }); setEditBank(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+          <Plus className="h-4 w-4" /> ADD NEW ACCOUNT
+        </button>
+      </div>
+      <div className="bg-white rounded border border-gray-200">
+        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-800">View All Banks</h2>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Search:</span>
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-gray-300 rounded px-3 py-1.5 text-sm outline-none focus:border-[#0070a8] w-48" 
+              />
+            </div>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-16">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Bank Name</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Account Holder</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Account No</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">IFSC Code</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentBanks.map((b) => (
+                <tr key={b.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white">
+                  <td className="px-4 py-3 text-gray-700">{b.id}</td>
+                  <td className="px-4 py-3 text-gray-700 font-semibold">{b.bankName}</td>
+                  <td className="px-4 py-3 text-gray-700">{b.accountHolder}</td>
+                  <td className="px-4 py-3 text-gray-700">{b.accountNo}</td>
+                  <td className="px-4 py-3 text-gray-700">{b.ifscCode}</td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(b.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${b.status ? 'bg-green-600' : 'bg-red-600'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${b.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div className="flex items-center gap-3">
+                      <button onClick={() => { setEditBank(b); setFormData({ bankName: b.bankName, accountHolder: b.accountHolder, accountNo: b.accountNo, ifscCode: b.ifscCode }); setView('edit'); }} className="bg-purple-600 text-white p-1.5 rounded-full hover:bg-purple-700 w-fit"><Edit className="h-3 w-3" /></button>
+                      <button onClick={() => handleDelete(b.id)} className="bg-red-500 text-white p-1.5 rounded-full hover:bg-red-600 w-fit"><Trash2 className="h-3 w-3" /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        
+        {/* Pagination Footer */}
+        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
+          <p className="text-sm text-gray-500">
+            Showing {filteredBanks.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} to {Math.min(currentPage * itemsPerPage, filteredBanks.length)} of {filteredBanks.length} entries
+          </p>
+          <div className="flex items-center">
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              className="px-3 py-1.5 border border-gray-300 bg-white text-gray-600 text-sm rounded-l hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const page = idx + 1;
+              return (
+                <button 
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-3 py-1.5 border-t border-b border-r text-sm ${
+                    currentPage === page 
+                      ? 'border-[#0070a8] bg-[#0070a8] text-white' 
+                      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            })}
+            
+            <button 
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              className="px-3 py-1.5 border-t border-b border-r border-gray-300 bg-white text-gray-600 text-sm rounded-r hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ViewAllUsersPage() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+  const [view, setView] = useState<'list' | 'add' | 'edit' | 'kyc'>('list');
+  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [editUser, setEditUser] = useState<any>(null);
+  const [showFilter, setShowFilter] = useState(true);
+
+  // Input states
+  const [inputUserType, setInputUserType] = useState('All');
+  const [inputParentUser, setInputParentUser] = useState('');
+  const [inputAccountStatus, setInputAccountStatus] = useState('All');
+  const [inputKycStatus, setInputKycStatus] = useState('All');
+
+  // Applied filter states
+  const [filterUserType, setFilterUserType] = useState('All');
+  const [filterParentUser, setFilterParentUser] = useState('');
+  const [filterAccountStatus, setFilterAccountStatus] = useState('All');
+  const [filterKycStatus, setFilterKycStatus] = useState('All');
+
+  const [formData, setFormData] = useState({
+    outletName: '', name: '', mobile: '', userId: '', userType: 'Retailer',
+    emailId: '', pincode: '', pan: '', aadhar: '', state: '', city: '',
+    address: '', dob: '', gender: 'Male', planName: 'Basic', walletBalance: '₹0.00'
+  });
+
+  // Dummy user data
+  const [users, setUsers] = useState([
+    {
+      id: 1,
+      outletName: "Tech Outlet",
+      name: "John Doe",
+      mobile: "9876543210",
+      userId: "USR-001",
+      userType: "Retailer",
+      emailId: "john@example.com",
+      pincode: "110001",
+      pan: "ABCDE1234F",
+      aadhar: "123456789012",
+      state: "Delhi",
+      city: "New Delhi",
+      address: "123 Main St",
+      dob: "1990-01-01",
+      gender: "Male",
+      walletBalance: "₹1,500.00",
+      planName: "Basic",
+      joinDate: "2023-01-10",
+      parentId: "admin@admin.com",
+      parentName: "Admin",
+      status: true,
+      eKycStatus: "PENDING",
+      kycStatus: "NOT SUBMITTED"
+    },
+    {
+      id: 2,
+      outletName: "Smart Shop",
+      name: "Jane Smith",
+      mobile: "9876543211",
+      userId: "USR-002",
+      userType: "Distributor",
+      emailId: "jane@example.com",
+      pincode: "110002",
+      pan: "FGHIJ5678K",
+      aadhar: "123456789013",
+      state: "Delhi",
+      city: "New Delhi",
+      address: "456 Side St",
+      dob: "1992-05-15",
+      gender: "Female",
+      walletBalance: "₹5,200.00",
+      planName: "Premium",
+      joinDate: "2023-02-20",
+      parentId: "DAC0151",
+      parentName: "Test Retailer22",
+      status: true,
+      eKycStatus: "VERIFIED",
+      kycStatus: "VERIFIED"
+    }
+  ]);
+
+  const handleFilter = () => {
+    setFilterUserType(inputUserType);
+    setFilterParentUser(inputParentUser);
+    setFilterAccountStatus(inputAccountStatus);
+    setFilterKycStatus(inputKycStatus);
+    setCurrentPage(1);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const now = new Date();
+    const dateStr = now.toISOString().split('T')[0];
+    if (view === 'edit' && editUser) {
+      setUsers(users.map(u => u.id === editUser.id ? { ...u, ...formData } : u));
+    } else {
+      setUsers([{
+        id: users.length ? Math.max(...users.map(u => u.id)) + 1 : 1,
+        ...formData,
+        joinDate: dateStr,
+        parentId: "admin@admin.com",
+        parentName: "Admin",
+        status: true,
+        eKycStatus: "PENDING",
+        kycStatus: "NOT SUBMITTED"
+      }, ...users]);
+    }
+    setView('list');
+    setEditUser(null);
+  };
+
+  const toggleStatus = (id: number) => {
+    setUsers(users.map(u => u.id === id ? { ...u, status: !u.status } : u));
+  };
+
+  const handleDelete = (id: number) => {
+    setUsers(users.filter(u => u.id !== id));
+  };
+
+  const filteredUsers = users.filter(u => {
+    let match = true;
+    if (filterUserType !== 'All' && u.userType !== filterUserType) match = false;
+    if (filterAccountStatus !== 'All') {
+      if (filterAccountStatus === 'Active' && !u.status) match = false;
+      if (filterAccountStatus === 'Inactive' && u.status) match = false;
+    }
+    if (filterKycStatus !== 'All') {
+      if (filterKycStatus === 'Approved' && u.kycStatus !== 'VERIFIED') match = false;
+      if (filterKycStatus === 'Pending' && u.kycStatus !== 'PENDING' && u.kycStatus !== 'NOT SUBMITTED') match = false;
+      if (filterKycStatus === 'Rejected' && u.kycStatus !== 'REJECTED') match = false;
+    }
+    if (filterParentUser && !u.parentId.toLowerCase().includes(filterParentUser.toLowerCase()) && !u.parentName.toLowerCase().includes(filterParentUser.toLowerCase())) match = false;
+    return match;
+  });
+
+  const totalPages = Math.ceil(filteredUsers.length / itemsPerPage) || 1;
+  const currentUsers = filteredUsers.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  if (view === 'add' || view === 'edit') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-lg font-bold text-gray-800">{view === 'add' ? 'Add New User' : 'Edit User'}</h2>
+          <button onClick={() => { setView('list'); setEditUser(null); }} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            ALL USERS
+          </button>
+        </div>
+        <div className="bg-white rounded border border-gray-200 p-6">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Outlet Name <span className="text-red-500">*</span></label>
+                <input type="text" value={formData.outletName} onChange={e => setFormData({...formData, outletName: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Name <span className="text-red-500">*</span></label>
+                <input type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Mobile <span className="text-red-500">*</span></label>
+                <input type="text" value={formData.mobile} onChange={e => setFormData({...formData, mobile: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">User ID <span className="text-red-500">*</span></label>
+                <input type="text" value={formData.userId} onChange={e => setFormData({...formData, userId: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Email ID <span className="text-red-500">*</span></label>
+                <input type="email" value={formData.emailId} onChange={e => setFormData({...formData, emailId: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">User Type <span className="text-red-500">*</span></label>
+                <select value={formData.userType} onChange={e => setFormData({...formData, userType: e.target.value})} required className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+                  <option value="Retailer">Retailer</option>
+                  <option value="Distributor">Distributor</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">State</label>
+                <input type="text" value={formData.state} onChange={e => setFormData({...formData, state: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">City</label>
+                <input type="text" value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Pincode</label>
+                <input type="text" value={formData.pincode} onChange={e => setFormData({...formData, pincode: e.target.value})} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+              </div>
+            </div>
+            <div className="flex gap-3 mt-4">
+              <button type="submit" className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                {view === 'add' ? 'SUBMIT' : 'UPDATE'}
+              </button>
+              <button type="button" onClick={() => { setView('list'); setEditUser(null); }} className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+  if (view === 'kyc' && selectedUser) {
+    const kycDetails = [
+      { id: 1, type: "User Id", value: selectedUser.userId },
+      { id: 2, type: "Email Id", value: selectedUser.emailId },
+      { id: 3, type: "Name", value: selectedUser.name },
+      { id: 4, type: "Mobile", value: selectedUser.mobile },
+      { id: 5, type: "Firm Name", value: selectedUser.outletName },
+      { id: 6, type: "Aadhar No", value: selectedUser.aadhar },
+      { id: 7, type: "Pan No", value: selectedUser.pan },
+      { id: 8, type: "Aadhar Front", value: "Not Uploaded", isBadge: true },
+      { id: 9, type: "Aadhar Back", value: "Not Uploaded", isBadge: true },
+      { id: 10, type: "Pan Card", value: "Not Uploaded", isBadge: true },
+      { id: 11, type: "Photo", value: "Not Uploaded", isBadge: true },
+    ];
+
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-center bg-white p-4 rounded border border-gray-200">
+          <h2 className="text-xl font-bold text-gray-800">User KYC Details</h2>
+          <button onClick={() => setView('list')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+            BACK TO USERS
+          </button>
+        </div>
+        
+        <div className="bg-white rounded border border-gray-200 overflow-hidden">
+          <div className="p-6 text-center">
+            <h3 className="text-2xl font-bold text-red-600 mb-6">KYC details Not Submitted yet.</h3>
+          </div>
+          
+          <table className="w-full text-sm text-left border-t border-gray-200">
+            <thead>
+              <tr className="bg-[#0070a8] text-white">
+                <th className="px-6 py-4 font-semibold text-sm tracking-wider w-16 border-b border-gray-200">#</th>
+                <th className="px-6 py-4 font-semibold text-sm tracking-wider w-1/3 border-b border-gray-200">Information Type</th>
+                <th className="px-6 py-4 font-semibold text-sm tracking-wider border-b border-gray-200">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {kycDetails.map((item) => (
+                <tr key={item.id} className="border-b border-gray-100 hover:bg-gray-50 bg-white">
+                  <td className="px-6 py-4 text-gray-700">{item.id}</td>
+                  <td className="px-6 py-4 text-gray-700">{item.type}</td>
+                  <td className="px-6 py-4 text-gray-700 font-medium">
+                    {item.isBadge ? (
+                      <span className="bg-[#e53935] text-white px-3 py-1 rounded text-xs font-semibold shadow-sm tracking-wider uppercase">
+                        {item.value}
+                      </span>
+                    ) : (
+                      item.value
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Header with Title and Buttons */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded border border-gray-200">
+        <h2 className="text-xl font-bold text-gray-800">View All Users</h2>
+        <div className="flex items-center gap-3">
+          <button onClick={() => setShowFilter(!showFilter)} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+            <Filter className="h-4 w-4" /> FILTER USERS
+          </button>
+          <button onClick={() => setView('add')} className="bg-[#0070a8] hover:bg-[#005c8a] text-white px-4 py-2 rounded text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+            <UserPlus className="h-4 w-4" /> ADD NEW
+          </button>
+        </div>
+      </div>
+
+      {/* Filter Panel */}
+      {showFilter && (
+        <div className="bg-white rounded border border-gray-200 p-4 flex flex-wrap items-end gap-4">
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">User Type</label>
+            <select value={inputUserType} onChange={e => setInputUserType(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+              <option value="All">All</option>
+              <option value="Retailer">Retailer</option>
+              <option value="Distributor">Distributor</option>
+            </select>
+          </div>
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">Parent User</label>
+            <input type="text" value={inputParentUser} onChange={e => setInputParentUser(e.target.value)} placeholder="All" className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm" />
+          </div>
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">Account Status</label>
+            <select value={inputAccountStatus} onChange={e => setInputAccountStatus(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+              <option value="All">All</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">KYC Status</label>
+            <select value={inputKycStatus} onChange={e => setInputKycStatus(e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0070a8] text-sm bg-white">
+              <option value="All">All</option>
+              <option value="Approved">Approved</option>
+              <option value="Pending">Pending</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div>
+            <button onClick={handleFilter} className="bg-[#2a2a4a] hover:bg-[#1a1a2a] text-white px-8 py-2 rounded text-sm font-semibold shadow-sm transition-colors">
+              Search
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Table */}
+      <div className="bg-white rounded border border-gray-200">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="bg-[#0070a8] text-white whitespace-nowrap">
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">#</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Outlet Name</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Name</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Mobile</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Id</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">User Type</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Email Id</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Pincode</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Pan</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Aadhar</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">State</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">City</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider min-w-[150px]">Address</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">DOB</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Gender</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Wallet Balance</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Plan Name</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Join Date</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Parent Id</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-24">Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">E-Kyc Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider">Kyc Status</th>
+                <th className="px-4 py-3 font-semibold text-sm tracking-wider w-32">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentUsers.map((u) => (
+                <tr key={u.id} className="border-b border-gray-200 hover:bg-gray-50 bg-white whitespace-nowrap">
+                  <td className="px-4 py-3 text-gray-700">{u.id}</td>
+                  <td className="px-4 py-3 text-gray-700 font-medium">{u.outletName}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.name}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.mobile}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.userId}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.userType}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.emailId}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.pincode}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.pan}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.aadhar}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.state}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.city}</td>
+                  <td className="px-4 py-3 text-gray-700 truncate max-w-[200px]" title={u.address}>{u.address}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.dob}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.gender}</td>
+                  <td className="px-4 py-3 text-gray-700 font-semibold">{u.walletBalance}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.planName}</td>
+                  <td className="px-4 py-3 text-gray-700">{u.joinDate}</td>
+                  <td className="px-4 py-3">
+                    <div className="text-gray-800 text-sm">{u.parentId}</div>
+                    <div className="text-gray-500 text-xs">{u.parentName}</div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div onClick={() => toggleStatus(u.id)} className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${u.status ? 'bg-green-600' : 'bg-gray-300'}`}>
+                      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${u.status ? 'left-[22px]' : 'left-1'}`}></div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold tracking-wider ${
+                      u.eKycStatus === 'VERIFIED' ? 'bg-[#0070a8] text-white' : 'bg-[#fce4ec] text-[#d81b60]'
+                    }`}>
+                      {u.eKycStatus}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold tracking-wider ${
+                      u.kycStatus === 'VERIFIED' ? 'bg-[#0070a8] text-white' : 'bg-[#fce4ec] text-[#d81b60]'
+                    }`}>
+                      {u.kycStatus}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">
+                    <div className="flex items-center gap-2">
+                      <button onClick={() => { setSelectedUser(u); setView('kyc'); }} className="bg-[#fbc02d] text-white p-1.5 rounded-full hover:bg-yellow-600 w-8 h-8 flex items-center justify-center transition-colors">
+                        <CreditCard className="h-4 w-4" />
+                      </button>
+                      <button onClick={() => { 
+                        setEditUser(u); 
+                        setFormData({ 
+                          outletName: u.outletName, name: u.name, mobile: u.mobile, userId: u.userId, userType: u.userType,
+                          emailId: u.emailId, pincode: u.pincode, pan: u.pan, aadhar: u.aadhar, state: u.state, city: u.city,
+                          address: u.address, dob: u.dob, gender: u.gender, planName: u.planName, walletBalance: u.walletBalance
+                        }); 
+                        setView('edit'); 
+                      }} className="text-[#0288d1] border border-[#0288d1] p-1 rounded hover:bg-[#0288d1] hover:text-white transition-colors w-8 h-8 flex items-center justify-center">
+                        <Edit className="h-4 w-4" />
+                      </button>
+                      <button onClick={() => handleDelete(u.id)} className="text-[#d32f2f] border border-[#d32f2f] p-1 rounded hover:bg-[#d32f2f] hover:text-white transition-colors w-8 h-8 flex items-center justify-center">
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {users.length === 0 && (
+                <tr>
+                  <td colSpan={23} className="px-4 py-8 text-center text-gray-500">
+                    No users found
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   );
 }
 

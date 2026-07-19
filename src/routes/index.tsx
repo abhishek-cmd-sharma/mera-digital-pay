@@ -1,7 +1,7 @@
 import { AdvancedTransactionTable, ModernStatusBadge } from "../components/AdvancedTransactionTable";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { PartnerListPage, AddPartnerPage, AdhikariPage, KYCPage, PartnerManagementPage, FundRequestManagePage, ApiKeysPage, IpWhitelistingPage } from "./panel";
+import { PartnerListPage, AddPartnerPage, AdhikariPage, KYCPage, PartnerManagementPage, FundRequestManagePage, ApiKeysPage, IpWhitelistingPage, ServiceCategoriesPage, AllCitiesPage, UserTypesPage, AllServicesPage, AllPlansPage, AllCommissionSlotsPage, AllAnnouncementsPage, ViewAllBanksPage, ViewAllUsersPage } from "./panel";
 import API_BASE from "../config";
 import {
   LayoutDashboard, Smartphone, Tv, Fingerprint, Receipt, Banknote, Plane,
@@ -86,12 +86,27 @@ const sidebarGroups = [
   {
     label: "Service Section",
     icon: Layers,
-    items: ["All Service", "Add Service", "Package Manage", "All API Detail", "All Partner Detail"],
+    items: ["Add Service", "Package Manage", "All API Detail", "All Partner Detail"],
+  },
+  {
+    label: "Modules",
+    icon: Layers,
+    items: ["Service Categories", "All Cities", "User Types", "All Service", "All Plans", "All Commission Slots", "All Announcements"],
   },
   {
     label: "Fund Manage Section",
     icon: Wallet,
     items: ["Partner Management"],
+  },
+  {
+    label: "Company Bank",
+    icon: Landmark,
+    items: ["View All Banks"],
+  },
+  {
+    label: "User Manager",
+    icon: Users,
+    items: ["View All Users"],
   },
   {
     label: "Fund Request Manage Section",
@@ -701,6 +716,15 @@ function ServicePageRenderer({ serviceName, setActivePage }: { serviceName: stri
     if (serviceName === "Add Partner") return <AddPartnerPage />;
     if (serviceName === "All Adhikari") return <AdhikariPage />;
     if (serviceName === "Partner Management") return <PartnerManagementPage />;
+    if (serviceName === "Service Categories") return <ServiceCategoriesPage />;
+    if (serviceName === "All Cities") return <AllCitiesPage />;
+    if (serviceName === "User Types") return <UserTypesPage />;
+    if (serviceName === "All Service") return <AllServicesPage />;
+    if (serviceName === "All Plans") return <AllPlansPage />;
+    if (serviceName === "All Commission Slots") return <AllCommissionSlotsPage />;
+    if (serviceName === "All Announcements") return <AllAnnouncementsPage />;
+    if (serviceName === "View All Banks") return <ViewAllBanksPage />;
+    if (serviceName === "View All Users") return <ViewAllUsersPage />;
     if (["Pending AEPS KYC", "Approve AEPS KYC", "Reject AEPS KYC", "AEPS KYC Delete"].includes(serviceName)) {
       return <KYCPage activePage={serviceName} />;
     }
